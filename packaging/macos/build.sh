@@ -20,6 +20,9 @@ export CRAFT_FONTS_DIR=$fonts CRAFT_FONTS_REQUIRED=1
 runtime=$(xcrun clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a
 test -f "$runtime"
 export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=$runtime"
+# The commit and the date that About and --version show.
+PHOTAL_BUILD_SHA=$(git rev-parse HEAD) PHOTAL_BUILD_DATE=$(date +%F)
+export PHOTAL_BUILD_SHA PHOTAL_BUILD_DATE
 cargo build --release --locked --target $triple -p photal -p photal-cli
 
 app=dist/Photal.app

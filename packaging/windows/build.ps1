@@ -20,6 +20,9 @@ $env:CRAFT_FONTS_DIR = $fonts
 $env:CRAFT_FONTS_REQUIRED = '1'
 $env:PHOTAL_REQUIRE_WINRES = '1'
 
+# The commit and the date that About and --version show.
+$env:PHOTAL_BUILD_SHA = git rev-parse HEAD
+$env:PHOTAL_BUILD_DATE = Get-Date -Format yyyy-MM-dd
 cargo build --release --locked -p photal -p photal-cli
 if ($LASTEXITCODE) { throw 'the build failed' }
 
