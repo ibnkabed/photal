@@ -6,6 +6,8 @@
 
 <p align="center"><img src=".github/readme/demo.gif" width="760" alt="Photal: a photo, its background removed, a poster, and the same work in Arabic"></p>
 
+<p align="center"><a href="https://photal-app.pages.dev">Website</a></p>
+
 <p align="center">
   <a href="https://github.com/ibnkabed/photal/releases/latest/download/Photal-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows-7A1257?style=for-the-badge" alt="Download Photal for Windows"></a>
   <a href="https://github.com/ibnkabed/photal/releases/latest/download/Photal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download Photal for Mac"></a>
