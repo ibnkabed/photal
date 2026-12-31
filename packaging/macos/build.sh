@@ -16,6 +16,10 @@ if [ ! -f "$fonts/fonts/manifest.txt" ]; then
   git -C "$fonts" checkout -q FETCH_HEAD
 fi
 export CRAFT_FONTS_DIR=$fonts CRAFT_FONTS_REQUIRED=1
+# ONNX Runtime asks for the system's version through clang's own runtime library, which rustc does not link.
+runtime=$(xcrun clang --print-resource-dir)/lib/darwin/libclang_rt.osx.a
+test -f "$runtime"
+export RUSTFLAGS="${RUSTFLAGS:-} -C link-arg=$runtime"
 cargo build --release --locked --target $triple -p photal -p photal-cli
 
 app=dist/Photal.app
