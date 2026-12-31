@@ -474,7 +474,7 @@ async fn bridge_doc_save_forwards_tiff_options() {
     let client = connect(PhotalMcp::bridge(&addr, CONTROL_TOKEN).unwrap()).await;
     let saved = json_of(&call(&client, "doc_save", json!({"path": "out.tif", "tiffCompression": "lzw", "tiffTransparency": false, "tiffPyramid": true})).await);
     assert_eq!(saved, json!({"saved": {"path": "out.tif", "tiffCompression": "lzw", "tiffTransparency": false, "tiffPyramid": true}}));
-    for bad in [json!({"path": "out.tif", "tiffCompression": "jpeg"}), json!({"path": "out.tif", "tiffPyramid": "yes"})] {
+    for bad in [json!({"path": "out.tif", "tiffCompression": "jpg"}), json!({"path": "out.tif", "tiffPyramid": "yes"})] {
         let r = call(&client, "doc_save", bad.clone()).await;
         assert_eq!(r.is_error, Some(true), "{bad}: {}", text(&r));
     }
@@ -491,10 +491,11 @@ async fn headless_doc_save_writes_tiff_options() {
     call(&client, "doc_new", json!({"width": 200, "height": 100, "background": "transparent"})).await;
     // (params, compression tag, alpha, directories)
     for (tool, params, compression, alpha, dirs) in [
-        ("doc_export", json!({"path": "plain.tif"}), 1, true, 1),
+        ("doc_export", json!({"path": "plain.tif"}), 8, true, 1),
+        ("doc_export", json!({"path": "none.tif", "tiffCompression": "none"}), 1, true, 1),
         ("doc_export", json!({"path": "lzw.tif", "tiffCompression": "lzw"}), 5, true, 1),
         ("doc_save", json!({"path": "zip.tif", "tiffCompression": "zip", "tiffTransparency": false}), 8, false, 1),
-        ("doc_save", json!({"path": "pyr.tif", "tiffPyramid": true, "tiffTransparency": true}), 1, true, 3),
+        ("doc_save", json!({"path": "pyr.tif", "tiffPyramid": true, "tiffTransparency": true}), 8, true, 3),
     ] {
         let r = call(&client, tool, params.clone()).await;
         assert_ne!(r.is_error, Some(true), "{params}: {}", text(&r));
@@ -546,7 +547,7 @@ async fn headless_doc_save_takes_maximize_compatibility() {
 async fn headless_doc_export_layers_takes_maximize_compatibility() {
     let dir = tmp("export-layers-maximize-compat");
     let client = connect(headless_in(&dir)).await;
-    call(&client, "doc_new", json!({"width": 16, "height": 16, "background": "white", "name": "card"})).await;
+    call(&client, "doc_new", json!({"width": 16, "height": 16, "background": "transparent", "name": "card"})).await;
     for (sub, params, real) in
         [("on", json!({"dir": "on", "format": "psd"}), true), ("off", json!({"dir": "off", "format": "psd", "maximizeCompatibility": false}), false)]
     {

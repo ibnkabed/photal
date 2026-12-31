@@ -67,6 +67,8 @@ bash packaging/macos/build.sh         Mac, with the Xcode command line tools: ma
 cargo test --workspace                the tests
 ```
 
+Tests that draw other scripts need `CRAFT_FONTS_DIR` set to a checkout of [craft-fonts](https://github.com/storytold/craft-fonts); the build scripts put one in `target/craft-fonts`.
+
 `crates/` holds the engine and the interface, `apps/photal` the window, `apps/photal-cli` the command tool.
 
 ## License

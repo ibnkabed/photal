@@ -19,7 +19,7 @@ const VIDEO: [&str; 7] = ["mp4", "mov", "mkv", "webm", "avi", "m4v", "gif"];
 const GAP: u32 = 12;
 const MAX_CELLS: usize = 36;
 
-/// One small picture of what a window should see: a file's preview, several side by side, or a video's frames (IbnKabed build)
+/// One small picture to judge by eye: a preview of a file, several side by side, or frames of a video
 ///
 /// Cells run left to right, then down, in the order of the JSON line's `cells`.
 #[derive(Args)]

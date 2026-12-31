@@ -97,7 +97,7 @@ fn doc_save_takes_tiff_options() {
     assert!(info.pages.iter().all(|pg| pg.compression == 8));
     assert!(!photal_codecs::decode(&bytes).unwrap().layout().has_alpha());
     let bad = dir.join("bad.tif");
-    for params in [json!({"tiffCompression": "jpeg"}), json!({"tiffPyramid": 1}), json!({"tiffTransparency": "no"})] {
+    for params in [json!({"tiffCompression": "jpg"}), json!({"tiffPyramid": 1}), json!({"tiffTransparency": "no"})] {
         let mut params = params;
         params["path"] = json!(bad.to_str().unwrap());
         assert!(headless.handle("doc.save", params.clone()).is_err(), "{params}");

@@ -97,6 +97,7 @@ from it is committed here. Per-file authors, sources and licences:
 | BIZ UDPGothic Regular, Bold (Morisawa) | Japanese UI and sans Type fallback (desktop) | SIL OFL 1.1, shipped as `OFL-biz-ud-pgothic.txt` |
 | Shippori Mincho Regular (FONTDASU) | Japanese serif Type fallback (desktop) | SIL OFL 1.1, shipped as `OFL-shippori-mincho.txt` |
 | BIZ UDMincho Regular (Morisawa) | Japanese serif Type fallback (desktop) | SIL OFL 1.1, shipped as `OFL-biz-ud-mincho.txt` |
+| Nanum Gothic; Noto Sans Arabic, CJK SC, Devanagari, Georgian, Hebrew, Symbols, Symbols 2, Thai; LXGW WenKai Lite | The interface and Type fallback in those scripts (desktop) | SIL OFL 1.1, each shipped as `OFL-<folder>.txt` |
 
 The other built-in ICC profiles and the generated LUT looks are produced by code at runtime
 (`crates/cms/src/builtin.rs`, `crates/cms/src/lutfile.rs`) and dedicated to the public domain

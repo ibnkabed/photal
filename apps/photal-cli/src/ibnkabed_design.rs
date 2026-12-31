@@ -60,7 +60,7 @@ A mistake in the spec names its JSON path and what is allowed there. One JSON li
 box, chosen size and lines, and "issues" (overflow, canvas, contrast, overlap, margin, upscale, font, glyph, small).
 Look at the picture too (--preview makes a small one). Full reference with examples: `photal-cli guide design`"##;
 
-/// A design (poster, cover, card, social post, thumbnail, slide) from a JSON spec: laid out, checked, saved editable and flat (IbnKabed build)
+/// A design (poster, cover, card, social post, thumbnail, slide) from a JSON spec: laid out, checked, saved editable and flat
 #[derive(Args)]
 #[command(after_long_help = HELP, after_help = "`design --help` shows the spec by example; `photal-cli guide design` prints the full reference")]
 pub(crate) struct DesignArgs {

@@ -8,6 +8,14 @@ version=$(sed -n '/^\[workspace.package\]/,/^\[/s/^version = "\(.*\)"/\1/p' Carg
 [ -n "$version" ] || { echo "no version in Cargo.toml"; exit 1; }
 export MACOSX_DEPLOYMENT_TARGET=${MACOSX_DEPLOYMENT_TARGET:-14.0}
 triple=aarch64-apple-darwin
+# Fonts for the languages the interface's own fonts lack, built into the program (ATTRIBUTION.md, craft-fonts).
+fonts=$PWD/target/craft-fonts
+if [ ! -f "$fonts/fonts/manifest.txt" ]; then
+  git init -q "$fonts"
+  git -C "$fonts" fetch -q --depth 1 https://github.com/storytold/craft-fonts "$(cat packaging/craft-fonts.commit)"
+  git -C "$fonts" checkout -q FETCH_HEAD
+fi
+export CRAFT_FONTS_DIR=$fonts CRAFT_FONTS_REQUIRED=1
 cargo build --release --locked --target $triple -p photal -p photal-cli
 
 app=dist/Photal.app
@@ -19,6 +27,7 @@ python3 ci/version_guard.py number "$app/Contents/Info.plist"
 cp -R free-fonts library "$app/Contents/Resources/"
 cp LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md assets/fonts/OFL-*.txt assets/icons/LICENSE-*.txt assets/dict/LICENSE-*.txt \
   crates/algo/data/LICENSE-*.txt crates/ui-egui/src/i18n/LICENSE-translations.txt "$app/Contents/Resources/licenses/"
+for f in "$fonts"/fonts/*/OFL.txt; do cp "$f" "$app/Contents/Resources/licenses/OFL-$(basename "$(dirname "$f")").txt"; done
 
 set=dist/photal.iconset
 mkdir "$set"

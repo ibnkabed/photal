@@ -31,6 +31,10 @@ jobs:
         shell: bash
         run: |
           choco install ffmpeg --no-progress -y > /dev/null
+          git init -q target/craft-fonts
+          git -C target/craft-fonts fetch -q --depth 1 https://github.com/storytold/craft-fonts "$(cat packaging/craft-fonts.commit)"
+          git -C target/craft-fonts checkout -q FETCH_HEAD
+          export CRAFT_FONTS_DIR="$(pwd -W)/target/craft-fonts" CRAFT_FONTS_REQUIRED=1
           cargo test --locked ${{ matrix.part }} --lib --bins --tests --no-fail-fast 2>&1 | tee test.txt | grep -vE "^test .* ok$|Compiling|Downloaded" | tail -400
           exit ${PIPESTATUS[0]}
 

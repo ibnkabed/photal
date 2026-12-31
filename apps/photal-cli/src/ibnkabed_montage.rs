@@ -50,7 +50,7 @@ Music gives way under voice by itself, and the film is brought to -14 LUFS, -1 d
 Prints one JSON line: seconds, size, loudness, each scene's start and end, and "issues" to fix.
 Try --preview first (small and quick), then --range 12-18 on a part. Full reference: `photal-cli guide montage`"##;
 
-/// A finished video from a JSON timeline: clips, stills, titles, transitions, sound, music and subtitles (IbnKabed build)
+/// A finished video from a JSON timeline: clips, stills, titles, transitions, sound, music and subtitles
 #[derive(Args)]
 #[command(after_help = HELP)]
 pub(crate) struct MontageArgs {

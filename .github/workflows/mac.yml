@@ -67,5 +67,9 @@ jobs:
         run: |
           export PATH="$HOME/.cargo/bin:$PATH"
           command -v ffmpeg || brew install ffmpeg > /dev/null
+          git init -q target/craft-fonts
+          git -C target/craft-fonts fetch -q --depth 1 https://github.com/storytold/craft-fonts "$(cat packaging/craft-fonts.commit)"
+          git -C target/craft-fonts checkout -q FETCH_HEAD
+          export CRAFT_FONTS_DIR="$PWD/target/craft-fonts" CRAFT_FONTS_REQUIRED=1
           set -o pipefail
           cargo test --locked -p photal -p photal-cli --lib --bins --no-fail-fast 2>&1 | grep -vE "^test .* ok$|Compiling" | tail -200

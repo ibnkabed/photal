@@ -199,7 +199,7 @@ pub(crate) struct RunArgs {
     /// JSON parameters for the --cmd before it (default {})
     #[arg(long, value_name = "JSON", action = ArgAction::Append, value_parser = json)]
     pub(crate) params: Vec<Value>,
-    /// Commands from a JSON file, run before any --cmd: [["id", {params}], …] or [{"command": "id", "params": {…}}, …]; no shell quoting to get wrong (IbnKabed build)
+    /// Commands from a JSON file, run before any --cmd: [["id", {params}], …] or [{"command": "id", "params": {…}}, …]; no shell quoting to get wrong
     #[arg(long, value_name = "FILE")]
     pub(crate) script: Option<PathBuf>,
     /// Save the result to this file
