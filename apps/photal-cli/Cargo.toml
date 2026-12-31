@@ -57,7 +57,7 @@ kurbo = { version = "0.13" }
 rayon = { workspace = true }
 
 # IbnKabed build: the AI tools' models (BiRefNet, LaMa, SAM 2.1, Real-ESRGAN) run on this machine through ONNX Runtime: on
-# the graphics card with DirectML on Windows, with Core ML's binaries on a Mac. The models are downloaded on demand.
+# the graphics card with DirectML on Windows, on the processor on a Mac (its ready binaries come with Core ML only). The models are downloaded on demand.
 [target.'cfg(windows)'.dependencies]
 ort = { version = "=2.0.0-rc.15", features = ["directml"] }
 

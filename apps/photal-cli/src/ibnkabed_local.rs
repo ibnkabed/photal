@@ -8,6 +8,7 @@ use base64::Engine as _;
 use image::imageops::{self, FilterType};
 use image::{DynamicImage, GrayImage, Luma, Rgba, RgbaImage};
 use ort::session::Session;
+use ort::session::builder::AutoDevicePolicy;
 use ort::value::Tensor;
 use serde_json::{Value, json};
 
@@ -37,7 +38,12 @@ static ENV: std::sync::OnceLock<std::result::Result<ort::environment::Environmen
 /// A session on the processor, which gives every machine the same answer.
 fn session(path: &Path) -> Result<Session> {
     let env = ENV.get_or_init(|| ort::init().with_name("photal").build().map_err(|e| e.to_string())).as_ref().map_err(err)?;
-    Session::builder(env).map_err(err)?.commit_from_file(path).map_err(err)
+    let mut builder = Session::builder(env).map_err(err)?;
+    // On a Mac, ONNX Runtime takes Core ML by itself, which refuses SAM's empty box input.
+    if cfg!(target_os = "macos") {
+        builder = builder.with_auto_device(AutoDevicePolicy::PreferCPU).map_err(err)?;
+    }
+    builder.commit_from_file(path).map_err(err)
 }
 
 /// A session on the graphics card through DirectML, or `None` where there is none. `PHOTAL_MODEL_DEVICE=cpu` never asks
