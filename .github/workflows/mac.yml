@@ -53,6 +53,7 @@ jobs:
 
       - name: Install it and work in the window
         run: |
+          command -v ffmpeg || brew install ffmpeg > /dev/null
           hdiutil attach -quiet -mountpoint /tmp/photal-dmg dist/Photal-Mac.dmg
           ditto /tmp/photal-dmg/Photal.app /Applications/Photal.app
           hdiutil detach -quiet /tmp/photal-dmg
