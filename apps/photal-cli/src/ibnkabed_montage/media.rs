@@ -166,13 +166,13 @@ impl Framing {
         let part = if self.crop.is_some() { imageops::crop_imm(img, x, y, pw, ph).to_image() } else { img.clone() };
         let (w, h) = size;
         if self.fit == Fit::Cover {
-            return over(motion::cover(&part, w, h, self.focus, FilterType::Lanczos3).0, self.back);
+            return over(motion::cover(&part, w, h, self.focus, FilterType::Lanczos3), self.back);
         }
         let (sw, sh) = self.scaled(img.dimensions(), size);
         let front = imageops::resize(&part, sw, sh, FilterType::Lanczos3);
         let mut out = if self.fit == Fit::Blur {
             let (bw, bh) = ((w / 8).max(2), (h / 8).max(2));
-            let small = motion::cover(&part, bw, bh, (0.5, 0.5), FilterType::Triangle).0;
+            let small = motion::cover(&part, bw, bh, (0.5, 0.5), FilterType::Triangle);
             let mut big = imageops::resize(&imageops::blur(&small, bw.min(bh) as f32 * 0.05), w, h, FilterType::CatmullRom);
             for p in big.pixels_mut() {
                 p.0 = p.0.map(|v| (f32::from(v) * 0.6) as u8);
@@ -198,7 +198,7 @@ impl Framing {
                 *v = ((u32::from(*v) * a + 127) / 255) as u8;
             }
         }
-        motion::cover(&part, size.0, size.1, self.focus, FilterType::Lanczos3).0
+        motion::cover(&part, size.0, size.1, self.focus, FilterType::Lanczos3)
     }
 }
 
