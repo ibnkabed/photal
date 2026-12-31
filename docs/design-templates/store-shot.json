@@ -1,0 +1,170 @@
+{
+ "about": {
+  "en": "An app store picture with a phone screenshot",
+  "ar": "صورة متجر تطبيقات بلقطة هاتف"
+ },
+ "slots": {
+  "title": {
+   "en": "Every step counts",
+   "ar": "كل خطوة تُحسب"
+  },
+  "lead": {
+   "en": "A clear goal each day, and progress you can see",
+   "ar": "هدف يومي واضح، وتقدم تراه لحظة بلحظة"
+  },
+  "screen": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "app-store-iphone",
+  "direction": "{{dir}}",
+  "margin": [
+   170,
+   110,
+   110,
+   110
+  ],
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#0f8f69"
+   }
+  },
+  "background": {
+   "linear": [
+    "#0b5f47",
+    "$accent"
+   ],
+   "angle": 170
+  },
+  "elements": [
+   {
+    "type": "group",
+    "at": "top",
+    "width": "fill",
+    "gap": 70,
+    "align": "center",
+    "name": "words",
+    "elements": [
+     {
+      "type": "text",
+      "fit": {
+       "en": [
+        64,
+        170
+       ],
+       "ar": [
+        64,
+        124
+       ]
+      },
+      "maxLines": 2,
+      "weight": 800,
+      "width": "fill",
+      "align": "center",
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "fit": [
+       44,
+       58
+      ],
+      "maxLines": 2,
+      "width": "fill",
+      "align": "center",
+      "lineHeight": 1.5,
+      "name": "lead",
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "name": "phone",
+    "box": [
+     170,
+     760,
+     950,
+     1995
+    ],
+    "padding": 26,
+    "fill": "#0a1512",
+    "radius": 150,
+    "align": "stretch",
+    "shadow": {
+     "y": 40,
+     "blur": 120,
+     "opacity": 45
+    },
+    "elements": [
+     {
+      "type": "image",
+      "if": "screen",
+      "src": "{{screen}}",
+      "name": "screen",
+      "width": "fill",
+      "height": "fill",
+      "focus": "top",
+      "radius": 126
+     },
+     {
+      "type": "group",
+      "width": "fill",
+      "height": "fill",
+      "fill": "#f4faf7",
+      "radius": 126,
+      "align": "center",
+      "justify": "center",
+      "gap": 56,
+      "name": "sample",
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:sneaker-move-duotone",
+        "size": 420,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "size": 170,
+        "weight": 800,
+        "color": "#0a1512",
+        "text": {
+         "en": "8,240",
+         "ar": "٨٬٢٤٠"
+        }
+       },
+       {
+        "type": "text",
+        "size": 60,
+        "color": "#4b635a",
+        "text": {
+         "en": "steps today",
+         "ar": "خطوة اليوم"
+        }
+       }
+      ],
+      "unless": "screen"
+     }
+    ]
+   }
+  ]
+ }
+}

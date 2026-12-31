@@ -1,0 +1,156 @@
+{
+ "about": {
+  "en": "The opening slide",
+  "ar": "شريحة العنوان"
+ },
+ "slots": {
+  "title": {
+   "en": "The year ahead",
+   "ar": "العام القادم"
+  },
+  "lead": {
+   "en": "Plan, people and milestones",
+   "ar": "الخطة والفريق ومحطات الطريق"
+  },
+  "by": {
+   "en": "Planning team · January 2027",
+   "ar": "فريق التخطيط · يناير ٢٠٢٧"
+  }
+ },
+ "spec": {
+  "size": "slide",
+  "direction": "{{dir}}",
+  "margin": 130,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#818cf8"
+   }
+  },
+  "background": {
+   "linear": [
+    "#0f172a",
+    "#312e81"
+   ],
+   "angle": 135
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": {
+     "en": [
+      1260,
+      -260,
+      1000,
+      1000
+     ],
+     "ar": [
+      -340,
+      -260,
+      1000,
+      1000
+     ]
+    },
+    "fill": {
+     "linear": [
+      "#818cf8",
+      "#4f46e500"
+     ],
+     "angle": 200
+    },
+    "opacity": 55,
+    "name": "disc"
+   },
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": {
+     "en": [
+      1480,
+      560,
+      520,
+      520
+     ],
+     "ar": [
+      -80,
+      560,
+      520,
+      520
+     ]
+    },
+    "stroke": {
+     "width": 3,
+     "color": "#a5b4fc88"
+    },
+    "name": "ring"
+   },
+   {
+    "type": "group",
+    "at": {
+     "en": "left",
+     "ar": "right"
+    },
+    "width": "72%",
+    "gap": 84,
+    "name": "words",
+    "elements": [
+     {
+      "type": "shape",
+      "width": 150,
+      "height": 14,
+      "radius": "full",
+      "fill": "$accent"
+     },
+     {
+      "type": "text",
+      "fit": [
+       96,
+       190
+      ],
+      "maxLines": 3,
+      "width": "fill",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "size": 50,
+      "color": "#c7d2fe",
+      "width": "fill",
+      "maxLines": 2,
+      "lineHeight": 1.5,
+      "name": "lead",
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "size": 32,
+    "color": "#c7d2fe",
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "name": "by",
+    "text": "{{by}}"
+   }
+  ]
+ }
+}

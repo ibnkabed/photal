@@ -1,0 +1,255 @@
+# The engine's messages in Arabic (IbnKabed build). English <TAB> Arabic.
+# {} in the English matches any text; {1}, {2}… in the Arabic put it back, itself translated when it is a line here.
+command `{}` is not available right now: {}	الأمر غير متاح الآن: {2}
+invalid parameters for `{}`: {}	قيم غير صالحة: {2}
+unknown command `{}`{}	أمر غير معروف: {1}
+no active document	لا يوجد مستند نشط
+no such layer {}; {}	لا توجد طبقة بهذا الرقم: {1}
+no such layer {}	لا توجد طبقة بهذا الرقم: {1}
+cancelled	أُلغي
+“{}” changed since it was checked; open it again to approve the new file	تغيّر الملف «{1}» بعد فحصه؛ افتحه من جديد
+no document open	لا يوجد مستند مفتوح
+no document	لا يوجد مستند
+no active layer	لا توجد طبقة نشطة
+no layer	لا توجد طبقة
+no layer selected	لم تُحدَّد طبقة
+no layers selected	لم تُحدَّد طبقات
+no layer given and no active layer	لا توجد طبقة محددة ولا نشطة
+no layer there	لا توجد طبقة هنا
+no selection	لا يوجد تحديد
+there is no selection	لا يوجد تحديد
+the selection is empty	التحديد فارغ
+there is no selection to restore	لا يوجد تحديد لاستعادته
+there is no selection to align to	لا يوجد تحديد للمحاذاة إليه
+the selected area is empty	المساحة المحددة فارغة
+Could not copy: the selected area is empty	تعذّر النسخ: المساحة المحددة فارغة
+Could not complete the command: the selected area is empty	تعذّر إكمال الأمر: المساحة المحددة فارغة
+Make a selection first	حدّد مساحة أولًا
+no selected pixels to copy	لا توجد وحدات بكسل محددة للنسخ
+the clipboard is empty	الحافظة فارغة
+the clipboard image has no size	صورة الحافظة بلا أبعاد
+nothing to paste	لا يوجد ما يُلصق
+Paste Into needs a selection	«لصق داخل» يحتاج تحديدًا
+no work path	لا يوجد مسار عمل
+the document has no paths	لا توجد مسارات في المستند
+no path named "{}"	لا يوجد مسار باسم «{1}»
+empty path	المسار فارغ
+no clipping path	لا يوجد مسار قص
+path has no points to transform	لا توجد في المسار نقاط لتحويلها
+Fill Path needs a pixel layer	تعبئة المسار تحتاج طبقة بكسل
+Stroke Path needs a pixel layer	تحديد المسار بخط يحتاج طبقة بكسل
+select a path or shape layer first	حدّد مسارًا أو طبقة شكل أولًا
+No path is available for this action	لا يوجد مسار لهذا الأمر
+the active layer has no pixels	الطبقة النشطة بلا وحدات بكسل
+the layer has no pixels	الطبقة بلا وحدات بكسل
+the layer has no pixels to move	لا توجد في الطبقة وحدات بكسل لتحريكها
+the active layer has no pixels to move	لا توجد في الطبقة النشطة وحدات بكسل لتحريكها
+not a pixel layer	ليست طبقة بكسل
+Select a pixel layer	حدّد طبقة بكسل
+active layer is {} layer, not a pixel layer	الطبقة النشطة {1} وليست طبقة بكسل
+the layer is {} layer, not a pixel layer	الطبقة {1} وليست طبقة بكسل
+the active layer is {} layer without pixels	الطبقة النشطة {1} بلا وحدات بكسل
+the active layer is {} layer, not a smart object	الطبقة النشطة {1} وليست كائنًا ذكيًا
+active layer is {} layer without a mask	الطبقة النشطة {1} بلا قناع
+filters need a pixel layer (active layer is {} layer)	المرشحات تحتاج طبقة بكسل (الطبقة النشطة {1})
+needs a pixel layer or smart object (active layer is {} layer)	يحتاج طبقة بكسل أو كائنًا ذكيًا (الطبقة النشطة {1})
+layer {} is {} layer, not a type layer	الطبقة {1} {2} وليست طبقة نص
+layer {} is {} layer, not a shape layer	الطبقة {1} {2} وليست طبقة شكل
+a pixel	طبقة بكسل
+a type	طبقة نص
+a text	طبقة نص
+a shape	طبقة شكل
+a group	مجموعة
+an adjustment	طبقة ضبط
+a fill	طبقة تعبئة
+a smart object	كائن ذكي
+a video	طبقة فيديو
+Could not complete your request because the layer "{}" is locked	تعذّر إكمال الطلب لأن الطبقة «{1}» مقفلة
+Could not complete your request because the transparency of layer "{}" is locked	تعذّر إكمال الطلب لأن شفافية الطبقة «{1}» مقفلة
+the transparency of layer "{}" is locked	شفافية الطبقة «{1}» مقفلة
+layer "{}" is locked	الطبقة «{1}» مقفلة
+the layer "{}" is locked	الطبقة «{1}» مقفلة
+layer "{}" is position-locked	موضع الطبقة «{1}» مقفل
+the Background layer can't be moved	لا يمكن تحريك طبقة الخلفية
+cannot move a layer below the Background	لا يمكن نقل طبقة تحت الخلفية
+the Background layer stays at the bottom of the stack (Layer › New › Layer from Background makes it a normal layer)	تبقى طبقة الخلفية في الأسفل (طبقة › جديد › طبقة من الخلفية يجعلها طبقة عادية)
+the document has no Background layer	لا توجد طبقة خلفية في المستند
+the document already has a Background layer	في المستند طبقة خلفية أصلًا
+the document has no layers	لا توجد طبقات في المستند
+the document has no pixels	لا توجد وحدات بكسل في المستند
+the document is empty	المستند فارغ
+a document must keep at least one layer	يجب أن تبقى في المستند طبقة واحدة على الأقل
+the layer is empty	الطبقة فارغة
+the layer is gone	لم تعد الطبقة موجودة
+the selected layer is hidden	الطبقة المحددة مخفية
+the selected layers are all hidden	كل الطبقات المحددة مخفية
+the selected layers are empty	الطبقات المحددة فارغة
+the group is hidden	المجموعة مخفية
+select two or more layers	حدّد طبقتين أو أكثر
+select one or more layers	حدّد طبقة أو أكثر
+select three or more layers to distribute	حدّد ثلاث طبقات أو أكثر لتوزيعها
+select two or more layers to link	حدّد طبقتين أو أكثر لربطها
+select two or more pixel layers in the Layers panel	حدّد طبقتي بكسل أو أكثر في لوحة الطبقات
+the selected layers are not linked	الطبقات المحددة غير مرتبطة
+there is no layer below to stamp into	لا توجد طبقة أسفلها للدمج فيها
+there are not enough visible layers to merge	لا توجد طبقات مرئية كافية للدمج
+Merge Layers needs two or more layers	دمج الطبقات يحتاج طبقتين أو أكثر
+Combine Shapes needs two or more shape layers	دمج الأشكال يحتاج طبقتي شكل أو أكثر
+no layers to align	لا توجد طبقات للمحاذاة
+no layers to copy	لا توجد طبقات للنسخ
+no other document is open	لا يوجد مستند آخر مفتوح
+the destination is the source document (use layer.duplicate)	الوجهة هي المستند نفسه
+select a layer group	حدّد مجموعة طبقات
+the active layer is not a group	الطبقة النشطة ليست مجموعة
+not a group	ليست مجموعة
+the document has no layer groups	لا توجد مجموعات طبقات في المستند
+Pass Through is for groups	وضع «المرور» للمجموعات فقط
+the layer has no layer mask	لا يوجد قناع للطبقة
+the active layer has no layer mask	لا يوجد قناع للطبقة النشطة
+layer has no mask	لا يوجد قناع للطبقة
+the layer has no mask	لا يوجد قناع للطبقة
+layer "{}" has no mask	لا يوجد قناع للطبقة «{1}»
+layer "{}" has no layer mask	لا يوجد قناع للطبقة «{1}»
+layer "{}" has no vector mask	لا يوجد قناع متجهي للطبقة «{1}»
+layer has no vector mask	لا يوجد قناع متجهي للطبقة
+the mask is already on that layer	القناع على هذه الطبقة أصلًا
+the layer has no filter mask	لا يوجد قناع مرشح للطبقة
+active layer has no shape path or vector mask	لا يوجد في الطبقة النشطة مسار شكل ولا قناع متجهي
+not in Quick Mask mode	لست في وضع القناع السريع
+the layer is not a smart object	الطبقة ليست كائنًا ذكيًا
+the active layer is not a smart object	الطبقة النشطة ليست كائنًا ذكيًا
+the active layer is not a linked smart object	الطبقة النشطة ليست كائنًا ذكيًا مرتبطًا
+layer {} is not a smart object	الطبقة {1} ليست كائنًا ذكيًا
+the smart object has no smart filters	لا توجد مرشحات ذكية في الكائن الذكي
+the smart object's contents are unavailable	محتويات الكائن الذكي غير متاحة
+the document has no linked smart object	لا يوجد كائن ذكي مرتبط في المستند
+embedded smart objects have no file to reveal	الكائنات الذكية المضمّنة ليس لها ملف لإظهاره
+the linked file can't be read: {}	تعذّرت قراءة الملف المرتبط: {1}
+the active layer is not a type layer	الطبقة النشطة ليست طبقة نص
+not a type layer	ليست طبقة نص
+select a type layer	حدّد طبقة نص
+layer {} is not a type layer	الطبقة {1} ليست طبقة نص
+the document has no type layers	لا توجد طبقات نص في المستند
+the type layer is not on a path	النص ليس على مسار
+no default type styles have been saved	لم تُحفظ أنماط نص افتراضية
+select a shape or type layer	حدّد طبقة شكل أو نص
+layer {} is not a shape layer	الطبقة {1} ليست طبقة شكل
+shape has no fill	الشكل بلا تعبئة
+shape has no stroke	الشكل بلا حد
+no shape fill copied	لم تُنسخ تعبئة شكل
+no shape stroke copied	لم يُنسخ حد شكل
+the shape has no path	الشكل بلا مسار
+no layer style has been copied	لم يُنسخ نمط طبقة
+the layer has no layer effects	لا توجد تأثيرات على الطبقة
+no layer has effects	لا توجد طبقة عليها تأثيرات
+no layer has effects or smart filters	لا توجد طبقة عليها تأثيرات أو مرشحات ذكية
+layer {} has no effects	لا توجد تأثيرات على الطبقة {1}
+the effects are already on that layer	التأثيرات على هذه الطبقة أصلًا
+not a gradient fill	ليست تعبئة متدرجة
+the active layer is not a gradient fill layer	الطبقة النشطة ليست طبقة تعبئة متدرجة
+Fill is unavailable	التعبئة غير متاحة
+the pattern is empty or too large to paint	النقش فارغ أو أكبر من أن يُرسم
+no patterns	لا توجد نقوش
+Content-Aware fill needs a pixel layer	التعبئة المدركة للمحتوى تحتاج طبقة بكسل
+Content-Aware fill needs a selection	التعبئة المدركة للمحتوى تحتاج تحديدًا
+the area is too large for Content-Aware fill	المساحة أكبر من أن تملأها التعبئة المدركة للمحتوى
+the crop is too large for Content-Aware fill	القص أكبر من أن تملأه التعبئة المدركة للمحتوى
+select the area to patch first	حدّد أولًا المساحة المراد ترقيعها
+select the area to move first	حدّد أولًا المساحة المراد تحريكها
+Vanishing Point needs a pixel layer	نقطة التلاشي تحتاج طبقة بكسل
+no stroke points	لا توجد نقاط في الضربة
+stroke too large	الضربة أكبر من المسموح
+too many points	النقاط أكثر من المسموح
+the sample point is outside the canvas	نقطة العينة خارج اللوحة
+the sampled pixel is transparent	البكسل المأخوذ شفاف
+nothing to transform	لا يوجد ما يُحوَّل
+the transform collapses the selection	التحويل يسحق التحديد
+the last transform can't be repeated	لا يمكن تكرار آخر تحويل
+there is no transform to repeat	لا يوجد تحويل لتكراره
+no filter applied yet	لم يُطبَّق مرشح بعد
+nothing to undo	لا يوجد ما يُتراجع عنه
+nothing to redo	لا يوجد ما يُعاد
+the history can't step back right now	لا يمكن التراجع الآن
+the history can't step right now	لا يمكن التنقل في المحفوظات الآن
+the history can't change while a job runs	لا يمكن تغيير المحفوظات أثناء تنفيذ عملية
+the history can't move while a command is still running on this document	لا يمكن التنقل في المحفوظات أثناء تنفيذ أمر على هذا المستند
+the oldest state can't be deleted	لا يمكن حذف أقدم حالة
+the current state is the only state	الحالة الحالية هي الوحيدة
+the history holds only one state	في المحفوظات حالة واحدة فقط
+no later state	لا توجد حالة لاحقة
+no earlier state	لا توجد حالة سابقة
+that history state or snapshot is gone	لم تعد هذه الحالة أو اللقطة موجودة
+no such snapshot	لا توجد هذه اللقطة
+no Last Document State	لا توجد حالة أخيرة للمستند
+the History Brush source was deleted: set a new source in the History panel	حُذف مصدر فرشاة المحفوظات: عيّن مصدرًا جديدًا في لوحة المحفوظات
+the current canvas size ({}) does not match that of the History Brush source ({}): set a source of this size in the History panel	مقاس اللوحة الحالي ({1}) لا يطابق مقاس مصدر فرشاة المحفوظات ({2}): عيّن مصدرًا بهذا المقاس في لوحة المحفوظات
+the faded layer or channel no longer exists	الطبقة أو القناة المراد تخفيفها لم تعد موجودة
+the document has never been saved	لم يُحفظ المستند من قبل
+the document is busy with a background job	المستند مشغول بعملية في الخلفية
+the target document is no longer active	لم يعد المستند المقصود نشطًا
+source and destination do not match	المصدر والوجهة غير متطابقين
+no ruler line	لا يوجد خط قياس
+no ruler line to measure	لا يوجد خط قياس لقياسه
+no such guide	لا يوجد هذا الدليل
+no count marker there	لا توجد علامة عدّ هنا
+the Measurement Log is empty	سجل القياسات فارغ
+the document has no notes	لا توجد ملاحظات في المستند
+no artboard selected	لم تُحدَّد لوحة رسم
+the document has no artboards	لا توجد لوحات رسم في المستند
+select an artboard (or a layer inside one)	حدّد لوحة رسم أو طبقة داخلها
+select an artboard or a layer inside one	حدّد لوحة رسم أو طبقة داخلها
+the selection is already in an artboard	التحديد داخل لوحة رسم أصلًا
+not a frame	ليس إطارًا
+the frame has no image	لا توجد صورة في الإطار
+no slice	لا توجد شريحة
+no layer below to merge into	لا توجد طبقة تحتها للدمج معها
+no color there	لا لون هنا
+nothing to crop: pass x/y/width/height or make a selection	لا يوجد ما يُقص: حدّد مساحة أولًا
+nothing to trim to	لا يوجد ما يُشذَّب إليه
+nothing to print	لا يوجد ما يُطبع
+nothing to purge	لا يوجد ما يُفرَّغ
+no printer chosen and no default printer is set	لم تُختر طابعة ولا توجد طابعة افتراضية
+no printers found; set one up in the system's printer settings, or print to PDF	لا توجد طابعات؛ أضف طابعة من إعدادات النظام أو اطبع إلى PDF
+no subject found	لم يُعثر على هدف
+no sky was found in the image	لم يُعثر على سماء في الصورة
+choose the sky's picture first	اختر صورة السماء أولًا
+Sky Replacement needs an RGB document	يحتاج «استبدال السماء» مستندًا بألوان RGB
+Sky Replacement needs 8 or 16 bits per channel	يحتاج «استبدال السماء» 8 أو 16 بت لكل قناة
+The model found nothing to select	لم يجد النموذج شيئًا يحدده
+no objects were found	لم يُعثر على كائنات
+face detection failed	تعذّر اكتشاف الوجوه
+Auto-Blend needs two or more layers	المزج التلقائي يحتاج طبقتين أو أكثر
+Auto-Align couldn't find enough matching detail between the layers	لم تجد المحاذاة التلقائية تفاصيل متطابقة كافية بين الطبقات
+Photomerge couldn't find enough matching detail between the images	لم يجد دمج الصور تفاصيل متطابقة كافية بينها
+the panorama would be {} px; try another layout	سيكون مقاس البانوراما {1} بكسل؛ جرّب تخطيطًا آخر
+the document has no color table	لا يوجد جدول ألوان في المستند
+not available for Indexed Color documents	غير متاح للمستندات ذات الألوان المفهرسة
+AI features need an RGB document (Image › Mode › RGB Color)	ميزات الذكاء الاصطناعي تحتاج مستند RGB (صورة › الوضع › ألوان RGB)
+AI features are unavailable in this frontend	ميزات الذكاء الاصطناعي غير متاحة هنا
+An AI request is already running	يوجد طلب ذكاء اصطناعي قيد التنفيذ
+The document changed before the result arrived; nothing was applied	تغيّر المستند قبل وصول النتيجة؛ لم يُطبَّق شيء
+The image request stopped before returning a result	توقف طلب الصورة قبل أن يعيد نتيجة
+The image is already larger than 2048 pixels: Enlarge takes smaller images	الصورة أكبر من 2048 بكسل أصلًا: التكبير بالذكاء للصور الأصغر
+stopped by the action: {}	أوقفه الإجراء: {1}
+Photoshop step "{}" ({}) has no Photal equivalent yet; switch it off in the Actions panel to skip it	الخطوة «{1}» لا مقابل لها هنا بعد؛ أوقفها من لوحة الإجراءات لتجاوزها
+could not start a background job: {}	تعذّر بدء عملية في الخلفية: {1}
+too many background jobs ({}); wait for a running or cancelling job to finish before starting another	العمليات الجارية كثيرة ({1})؛ انتظر انتهاء إحداها
+not enough memory for {}; the document was not changed	الذاكرة لا تكفي؛ لم يتغير المستند
+not enough memory while {}; the document was not changed	الذاكرة لا تكفي؛ لم يتغير المستند
+Not enough memory to {} (it needs about {} MB). {}	الذاكرة لا تكفي (المطلوب نحو {2} ميغابايت)
+too large to transform: the transformed {} would be {} px ({} MB), more than the {} MB Memory Usage allows (Preferences › Performance); the document was not changed	أكبر من أن يُحوَّل: المقاس الناتج {2} بكسل ({3} ميغابايت) يتجاوز {4} ميغابايت المسموحة (التفضيلات › الأداء)؛ لم يتغير المستند
+A preset named "{}" already exists; choose another name	يوجد إعداد مسبق باسم «{1}»؛ اختر اسمًا آخر
+Preset names must contain 1–255 characters after trimming	اسم الإعداد المسبق من حرف إلى 255 حرفًا
+no such brush preset	لا يوجد هذا الإعداد المسبق للفرشاة
+a swatch named "{}" already exists	توجد عينة لون باسم «{1}»
+a group named "{}" already exists	توجد مجموعة باسم «{1}»
+the preset store is full ({} MB limit)	مخزن الإعدادات المسبقة ممتلئ (الحد {1} ميغابايت)
+Color Sampler limit reached: at most {} points per document	بلغت حد نقاط أخذ العينات: {1} لكل مستند
+this session has no libraries folder	لا يوجد مجلد مكتبات في هذه الجلسة
+no library "{}"	لا توجد مكتبة باسم «{1}»
+there is already a library "{}"	توجد مكتبة باسم «{1}» من قبل
+no item "{}"	لا يوجد عنصر باسم «{1}»
+a library is removed once it is empty	تُزال المكتبة بعد أن تفرغ
+only a picture or layers can be linked	لا يُربط إلا صورة أو طبقات
+a library or item name can't be empty, start or end with a dot, or hold {}	اسم المكتبة أو العنصر لا يكون فارغًا ولا يبدأ بنقطة أو ينتهي بها ولا يحوي {1}
+The model did not find the selected object, so the edge was left as it is	لم يجد النموذج الكائن المحدد، فبقيت الحافة كما هي

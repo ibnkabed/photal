@@ -1,0 +1,4 @@
+The Photal app icon (photal.svg, photal.ico and the photal-*.png files).
+
+Copyright (c) 2026 IbnKabed. Original artwork, no third-party material. Licensed like the rest of Photal, under either of the
+Apache License, Version 2.0 (LICENSE-APACHE) or the MIT license (LICENSE-MIT), at your option.

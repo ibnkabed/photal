@@ -1,0 +1,224 @@
+{
+ "about": {
+  "en": "A price list or menu, rows as many as given",
+  "ar": "قائمة أسعار أو طعام، بعدد الصفوف المعطى"
+ },
+ "slots": {
+  "title": {
+   "en": "Coffee & Sweets",
+   "ar": "قهوة وحلويات"
+  },
+  "lead": {
+   "en": "Fresh every morning",
+   "ar": "طازج كل صباح"
+  },
+  "items": {
+   "rows": true,
+   "en": [
+    "Arabic coffee|12|With cardamom",
+    "Flat white|16|Double shot",
+    "Iced mocha|19|Dark chocolate",
+    "Date cake|18|With toffee sauce",
+    "Cheesecake|22|Baked, with berries",
+    "Mint tea|10|A pot for two"
+   ],
+   "ar": [
+    "قهوة عربية|١٢|بالهيل",
+    "فلات وايت|١٦|جرعتان",
+    "موكا مثلجة|١٩|شوكولاتة داكنة",
+    "كيكة التمر|١٨|بصوص التوفي",
+    "تشيز كيك|٢٢|مخبوزة مع التوت",
+    "شاي بالنعناع|١٠|إبريق لشخصين"
+   ]
+  },
+  "note": {
+   "en": "Prices include tax",
+   "ar": "الأسعار شاملة الضريبة"
+  }
+ },
+ "spec": {
+  "size": "portrait",
+  "direction": "{{dir}}",
+  "margin": 90,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#fbf3e6",
+    "accent": "#e2a45c",
+    "muted": "#cbb9a2"
+   },
+   "text": {
+    "item": {
+     "fit": [
+      26,
+      40
+     ],
+     "weight": 700
+    },
+    "price": {
+     "size": 46,
+     "weight": 700,
+     "color": "$accent"
+    },
+    "desc": {
+     "fit": [
+      22,
+      28
+     ],
+     "color": "$muted"
+    },
+    "small": {
+     "size": 30,
+     "color": "$muted"
+    }
+   }
+  },
+  "background": {
+   "color": "#2b1d16",
+   "texture": {
+    "name": "wood-dark",
+    "opacity": 45
+   }
+  },
+  "elements": [
+   {
+    "type": "group",
+    "at": "top",
+    "width": "fill",
+    "gap": 44,
+    "align": "center",
+    "name": "head",
+    "elements": [
+     {
+      "type": "icon",
+      "src": "phosphor:coffee-duotone",
+      "size": 110,
+      "color": "$accent"
+     },
+     {
+      "type": "text",
+      "fit": [
+       44,
+       112
+      ],
+      "maxLines": 1,
+      "width": "fill",
+      "align": "center",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "small",
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "at": "center",
+    "offset": [
+     0,
+     110
+    ],
+    "width": "fill",
+    "height": "60%",
+    "justify": "around",
+    "align": "stretch",
+    "name": "items",
+    "elements": [
+     {
+      "repeat": "items",
+      "type": "group",
+      "layout": "row",
+      "gap": 40,
+      "align": "center",
+      "elements": [
+       {
+        "type": "group",
+        "grow": 1,
+        "gap": 32,
+        "elements": [
+         {
+          "type": "text",
+          "style": "item",
+          "width": "fill",
+          "maxLines": 1,
+          "lineHeight": {
+           "en": 1.12,
+           "ar": 1.45
+          },
+          "text": "{{1}}"
+         },
+         {
+          "type": "text",
+          "style": "desc",
+          "width": "fill",
+          "maxLines": 1,
+          "text": "{{3}}",
+          "if": "3"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "style": "price",
+        "text": "{{2}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "style": "small",
+    "at": "bottom",
+    "name": "note",
+    "text": "{{note}}"
+   }
+  ],
+  "variants": [
+   {
+    "name": "a4",
+    "size": "a4",
+    "margin": 200,
+    "theme": {
+     "text": {
+      "item": {
+       "fit": [
+        60,
+        92
+       ]
+      },
+      "price": {
+       "size": 104
+      },
+      "desc": {
+       "fit": [
+        42,
+        54
+       ]
+      },
+      "small": {
+       "size": 64
+      }
+     }
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,167 @@
+{
+ "about": {
+  "en": "A slide with a bar chart drawn from its numbers",
+  "ar": "شريحة برسم أعمدة يُبنى من أرقامه"
+ },
+ "slots": {
+  "title": {
+   "en": "Visitors by month",
+   "ar": "الزوار حسب الشهر"
+  },
+  "bars": {
+   "rows": true,
+   "en": [
+    "January|120",
+    "February|150",
+    "March|210",
+    "April|180",
+    "May|260"
+   ],
+   "ar": [
+    "يناير|١٢٠",
+    "فبراير|١٥٠",
+    "مارس|٢١٠",
+    "أبريل|١٨٠",
+    "مايو|٢٦٠"
+   ]
+  },
+  "note": {
+   "en": "In thousands",
+   "ar": "بالآلاف"
+  }
+ },
+ "spec": {
+  "size": "slide",
+  "direction": "{{dir}}",
+  "margin": 110,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#0f172a",
+    "muted": "#52607a",
+    "accent": "#4f46e5"
+   }
+  },
+  "background": "#ffffff",
+  "elements": [
+   {
+    "type": "group",
+    "gap": 30,
+    "width": "fill",
+    "name": "head",
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       52,
+       84
+      ],
+      "maxLines": 2,
+      "width": "fill",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "shape",
+      "width": 120,
+      "height": 10,
+      "radius": "full",
+      "fill": "$accent",
+      "name": "mark"
+     }
+    ],
+    "at": {
+     "en": "top-left",
+     "ar": "top-right"
+    }
+   },
+   {
+    "type": "group",
+    "box": [
+     110,
+     330,
+     1700,
+     590
+    ],
+    "gap": 26,
+    "align": "stretch",
+    "name": "bars",
+    "elements": [
+     {
+      "repeat": "bars",
+      "type": "group",
+      "layout": "row",
+      "gap": 32,
+      "grow": 1,
+      "width": "fill",
+      "elements": [
+       {
+        "type": "text",
+        "size": 34,
+        "weight": 600,
+        "width": 260,
+        "maxLines": 1,
+        "fit": [
+         22,
+         34
+        ],
+        "text": "{{1}}"
+       },
+       {
+        "type": "group",
+        "layout": "row",
+        "grow": 1,
+        "height": "fill",
+        "fill": "#eef2ff",
+        "radius": 12,
+        "align": "stretch",
+        "elements": [
+         {
+          "type": "shape",
+          "width": "{{2%}}",
+          "height": "fill",
+          "fill": "$accent",
+          "radius": 12,
+          "name": "bar {{#}}"
+         }
+        ]
+       },
+       {
+        "type": "text",
+        "size": 38,
+        "weight": 800,
+        "width": 150,
+        "text": "{{2}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "size": 28,
+    "color": "$muted",
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "name": "note",
+    "text": "{{note}}"
+   }
+  ]
+ }
+}

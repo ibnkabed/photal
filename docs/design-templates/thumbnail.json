@@ -1,0 +1,212 @@
+{
+ "about": {
+  "en": "A video thumbnail readable when tiny",
+  "ar": "صورة مصغرة لفيديو تُقرأ وهي صغيرة"
+ },
+ "slots": {
+  "title": {
+   "en": "Learn it in 10 minutes",
+   "ar": "تعلّمها في ١٠ دقائق"
+  },
+  "badge": {
+   "en": "Part 1",
+   "ar": "الجزء ١"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "youtube-thumbnail",
+  "direction": "{{dir}}",
+  "margin": 56,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#facc15",
+    "ink": "#111111"
+   },
+   "text": {
+    "title": {
+     "weight": 900,
+     "fit": {
+      "en": [
+       84,
+       170
+      ],
+      "ar": [
+       60,
+       124
+      ]
+     },
+     "lineHeight": {
+      "en": 1.12,
+      "ar": 1.45
+     },
+     "stroke": {
+      "width": 10,
+      "color": "#0b1020"
+     }
+    }
+   }
+  },
+  "background": {
+   "linear": [
+    "#0f172a",
+    "#1d4ed8"
+   ],
+   "angle": 120
+  },
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": {
+     "en": [
+      "42%",
+      0,
+      "58%",
+      "100%"
+     ],
+     "ar": [
+      0,
+      0,
+      "58%",
+      "100%"
+     ]
+    },
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "if": "photo",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": {
+     "linear": [
+      [
+       0,
+       "#0f172a"
+      ],
+      [
+       44,
+       "#0f172af0"
+      ],
+      [
+       66,
+       "#0f172a22"
+      ],
+      [
+       100,
+       "#0f172a00"
+      ]
+     ],
+     "angle": {
+      "en": 90,
+      "ar": 270
+     }
+    },
+    "name": "fade"
+   },
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": {
+     "en": [
+      "66%",
+      "12%",
+      560,
+      560
+     ],
+     "ar": [
+      "-10%",
+      "12%",
+      560,
+      560
+     ]
+    },
+    "fill": "$accent",
+    "name": "disc",
+    "unless": "photo"
+   },
+   {
+    "type": "icon",
+    "src": "phosphor:play-fill",
+    "size": 280,
+    "color": "$ink",
+    "box": {
+     "en": [
+      "71%",
+      "30.5%",
+      280,
+      280
+     ],
+     "ar": [
+      "7%",
+      "30.5%",
+      280,
+      280
+     ]
+    },
+    "name": "play",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "at": {
+     "en": "left",
+     "ar": "right"
+    },
+    "width": "58%",
+    "gap": 44,
+    "name": "words",
+    "elements": [
+     {
+      "type": "group",
+      "layout": "row",
+      "fill": "$accent",
+      "radius": 16,
+      "padding": [
+       14,
+       30
+      ],
+      "name": "badge",
+      "elements": [
+       {
+        "type": "text",
+        "size": 48,
+        "weight": 800,
+        "color": "$ink",
+        "text": "{{badge}}"
+       }
+      ],
+      "if": "badge"
+     },
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{title}}"
+     }
+    ]
+   }
+  ]
+ }
+}

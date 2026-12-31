@@ -1,0 +1,247 @@
+{
+ "about": {
+  "en": "A certificate of thanks or completion",
+  "ar": "شهادة شكر أو إتمام"
+ },
+ "slots": {
+  "title": {
+   "en": "Certificate of Completion",
+   "ar": "شهادة إتمام"
+  },
+  "before": {
+   "en": "This is to certify that",
+   "ar": "تشهد الإدارة بأن"
+  },
+  "name": {
+   "en": "Full Name",
+   "ar": "الاسم الكامل"
+  },
+  "text": {
+   "en": "has completed the training course with distinction.",
+   "ar": "قد أتمّ الدورة التدريبية بتقدير ممتاز."
+  },
+  "date": {
+   "en": "20 May 2027",
+   "ar": "٢٠ مايو ٢٠٢٧"
+  },
+  "signer": {
+   "en": "Course director",
+   "ar": "مدير الدورة"
+  }
+ },
+ "spec": {
+  "size": "a4-landscape",
+  "direction": "{{dir}}",
+  "margin": "9%",
+  "theme": {
+   "font": {
+    "en": [
+     "Playfair Display",
+     "Amiri"
+    ],
+    "ar": [
+     "Amiri",
+     "Playfair Display"
+    ]
+   },
+   "colors": {
+    "text": "#1f2a37",
+    "accent": "#a67c2d",
+    "muted": "#5b6675"
+   },
+   "text": {
+    "body": {
+     "size": 76,
+     "color": "$muted",
+     "lineHeight": 1.6
+    }
+   }
+  },
+  "background": {
+   "color": "#fdfaf2",
+   "texture": {
+    "name": "paper-warm",
+    "opacity": 30,
+    "blend": "multiply"
+   }
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "box": [
+     "3%",
+     "4.2%",
+     "94%",
+     "91.6%"
+    ],
+    "stroke": {
+     "width": 22,
+     "color": "$accent",
+     "position": "inside"
+    },
+    "name": "frame"
+   },
+   {
+    "type": "shape",
+    "box": [
+     "4.3%",
+     "6%",
+     "91.4%",
+     "88%"
+    ],
+    "stroke": {
+     "width": 4,
+     "color": "$accent",
+     "position": "inside"
+    },
+    "name": "inner frame"
+   },
+   {
+    "type": "group",
+    "at": "top",
+    "width": "fill",
+    "gap": 100,
+    "align": "center",
+    "name": "words",
+    "elements": [
+     {
+      "type": "icon",
+      "src": "phosphor:seal-check-duotone",
+      "size": 300,
+      "color": "$accent"
+     },
+     {
+      "type": "text",
+      "fit": [
+       130,
+       250
+      ],
+      "maxLines": 1,
+      "width": "fill",
+      "align": "center",
+      "weight": 700,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "text": "{{before}}"
+     },
+     {
+      "type": "text",
+      "fit": [
+       120,
+       240
+      ],
+      "maxLines": 1,
+      "width": "fill",
+      "align": "center",
+      "weight": 700,
+      "color": "$accent",
+      "name": "name",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{name}}"
+     },
+     {
+      "type": "shape",
+      "shape": "line",
+      "width": 1300,
+      "thickness": 4,
+      "fill": "$accent/60"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "width": "80%",
+      "align": "center",
+      "maxLines": 3,
+      "name": "text",
+      "text": "{{text}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "at": "bottom",
+    "width": "fill",
+    "justify": "around",
+    "offset": [
+     0,
+     -40
+    ],
+    "name": "foot",
+    "elements": [
+     {
+      "type": "group",
+      "gap": 26,
+      "align": "center",
+      "width": 760,
+      "elements": [
+       {
+        "type": "text",
+        "size": 62,
+        "weight": 700,
+        "text": "{{date}}"
+       },
+       {
+        "type": "shape",
+        "shape": "line",
+        "width": 720,
+        "thickness": 3,
+        "fill": "$muted"
+       },
+       {
+        "type": "text",
+        "size": 52,
+        "color": "$muted",
+        "text": {
+         "en": "Date",
+         "ar": "التاريخ"
+        }
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "gap": 26,
+      "align": "center",
+      "width": 760,
+      "elements": [
+       {
+        "type": "text",
+        "size": 62,
+        "weight": 700,
+        "text": "{{signer}}"
+       },
+       {
+        "type": "shape",
+        "shape": "line",
+        "width": 720,
+        "thickness": 3,
+        "fill": "$muted"
+       },
+       {
+        "type": "text",
+        "size": 52,
+        "color": "$muted",
+        "text": {
+         "en": "Signature",
+         "ar": "التوقيع"
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

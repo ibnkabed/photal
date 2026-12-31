@@ -1,0 +1,188 @@
+{
+ "about": {
+  "en": "A sale: a large number and until when",
+  "ar": "تخفيضات: رقم كبير وموعد ينتهي فيه"
+ },
+ "slots": {
+  "title": {
+   "en": "End of season sale",
+   "ar": "تخفيضات نهاية الموسم"
+  },
+  "number": {
+   "en": "50%",
+   "ar": "٥٠٪"
+  },
+  "off": {
+   "en": "OFF",
+   "ar": "خصم"
+  },
+  "until": {
+   "en": "Until 30 March",
+   "ar": "حتى ٣٠ مارس"
+  },
+  "button": {
+   "en": "Shop now",
+   "ar": "تسوّق الآن"
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 80,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#ffd23f",
+    "ink": "#3a0713"
+   }
+  },
+  "background": {
+   "linear": [
+    "#e11d48",
+    "#9f1239"
+   ],
+   "angle": 145,
+   "texture": {
+    "name": "pattern-stripes",
+    "opacity": 8,
+    "tint": "#ffffff"
+   }
+  },
+  "elements": [
+   {
+    "type": "text",
+    "fit": {
+     "en": [
+      40,
+      84
+     ],
+     "ar": [
+      40,
+      74
+     ]
+    },
+    "maxLines": 1,
+    "width": "fill",
+    "align": "center",
+    "weight": 800,
+    "at": "top",
+    "name": "title",
+    "lineHeight": {
+     "en": 1.12,
+     "ar": 1.45
+    },
+    "text": "{{title}}"
+   },
+   {
+    "type": "shape",
+    "shape": "star",
+    "sides": 20,
+    "ratio": 88,
+    "at": "center",
+    "offset": [
+     0,
+     10
+    ],
+    "width": 640,
+    "height": 640,
+    "fill": "$accent",
+    "shadow": "medium",
+    "name": "burst"
+   },
+   {
+    "type": "group",
+    "at": "center",
+    "offset": [
+     0,
+     10
+    ],
+    "gap": 36,
+    "align": "center",
+    "name": "price",
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       120,
+       230
+      ],
+      "maxLines": 1,
+      "width": 500,
+      "align": "center",
+      "weight": 900,
+      "color": "$ink",
+      "name": "number",
+      "text": "{{number}}"
+     },
+     {
+      "type": "text",
+      "fit": [
+       44,
+       84
+      ],
+      "maxLines": 1,
+      "width": 420,
+      "align": "center",
+      "weight": 800,
+      "color": "$ink",
+      "name": "off",
+      "text": "{{off}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "at": "bottom",
+    "width": "fill",
+    "justify": "between",
+    "name": "foot",
+    "elements": [
+     {
+      "type": "text",
+      "size": 38,
+      "weight": 600,
+      "name": "until",
+      "text": "{{until}}"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "fill": "#ffffff",
+      "radius": "full",
+      "padding": [
+       28,
+       48
+      ],
+      "name": "button",
+      "elements": [
+       {
+        "type": "text",
+        "size": 38,
+        "weight": 700,
+        "color": "$ink",
+        "text": "{{button}}"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "name": "story",
+    "size": "story"
+   }
+  ]
+ }
+}

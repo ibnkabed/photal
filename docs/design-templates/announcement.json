@@ -1,0 +1,207 @@
+{
+ "about": {
+  "en": "A short announcement: one message, large",
+  "ar": "إعلان قصير: رسالة واحدة كبيرة"
+ },
+ "slots": {
+  "label": {
+   "en": "Announcement",
+   "ar": "إعلان"
+  },
+  "title": {
+   "en": "Registration opens on Sunday",
+   "ar": "يبدأ التسجيل يوم الأحد"
+  },
+  "lead": {
+   "en": "Places are limited. Bring your ID card and one photo.",
+   "ar": "المقاعد محدودة. أحضر بطاقة الهوية وصورة شخصية."
+  },
+  "contact": {
+   "en": "Office 4, first floor",
+   "ar": "المكتب ٤، الدور الأول"
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 90,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#10231c",
+    "accent": "#0f766e",
+    "muted": "#4b635a"
+   },
+   "text": {
+    "title": {
+     "weight": 800,
+     "fit": {
+      "en": [
+       72,
+       140
+      ],
+      "ar": [
+       60,
+       104
+      ]
+     },
+     "lineHeight": {
+      "en": 1.12,
+      "ar": 1.45
+     }
+    },
+    "body": {
+     "size": 38,
+     "lineHeight": 1.6,
+     "color": "$muted"
+    }
+   }
+  },
+  "background": {
+   "color": "#f3efe4",
+   "texture": {
+    "name": "paper-warm",
+    "opacity": 35,
+    "blend": "multiply"
+   }
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "box": [
+     0,
+     0,
+     "100%",
+     28
+    ],
+    "fill": "$accent",
+    "name": "band"
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "name": "label",
+    "at": {
+     "en": "top-left",
+     "ar": "top-right"
+    },
+    "offset": [
+     0,
+     30
+    ],
+    "elements": [
+     {
+      "type": "group",
+      "layout": "row",
+      "fill": "$accent",
+      "radius": "full",
+      "padding": [
+       18,
+       34
+      ],
+      "gap": 16,
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:megaphone-simple-fill",
+        "size": 46,
+        "color": "#ffffff"
+       },
+       {
+        "type": "text",
+        "size": 34,
+        "weight": 700,
+        "color": "#ffffff",
+        "text": "{{label}}"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "at": "center",
+    "width": "fill",
+    "gap": 80,
+    "name": "words",
+    "elements": [
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "maxLines": 4,
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "name": "lead",
+      "width": "fill",
+      "maxLines": 4,
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "gap": 16,
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "name": "contact",
+    "elements": [
+     {
+      "type": "icon",
+      "src": "phosphor:map-pin",
+      "size": 42,
+      "color": "$accent"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "weight": 600,
+      "color": "$text",
+      "text": "{{contact}}"
+     }
+    ],
+    "if": "contact"
+   }
+  ],
+  "variants": [
+   {
+    "name": "story",
+    "size": "story"
+   },
+   {
+    "name": "wide",
+    "size": "landscape",
+    "theme": {
+     "text": {
+      "title": {
+       "fit": [
+        50,
+        84
+       ]
+      },
+      "body": {
+       "size": 28
+      }
+     }
+    },
+    "margin": 56
+   }
+  ]
+ }
+}

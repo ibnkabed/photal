@@ -1,0 +1,147 @@
+{
+ "about": {
+  "en": "A greeting card for an occasion",
+  "ar": "بطاقة تهنئة لمناسبة"
+ },
+ "slots": {
+  "title": {
+   "en": "Happy Eid",
+   "ar": "عيدكم مبارك"
+  },
+  "text": {
+   "en": "May your days be full of joy and light.",
+   "ar": "كل عام وأنتم بخير، وأيامكم فرح ونور."
+  },
+  "from": {
+   "en": "From our family to yours",
+   "ar": "من عائلتنا إليكم"
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 110,
+  "theme": {
+   "font": {
+    "en": [
+     "Playfair Display",
+     "Amiri"
+    ],
+    "ar": [
+     "Aref Ruqaa",
+     "Amiri",
+     "Playfair Display"
+    ]
+   },
+   "colors": {
+    "text": "#fdf3d8",
+    "accent": "#e9c46a"
+   },
+   "text": {
+    "body": {
+     "size": 44,
+     "lineHeight": 1.6
+    }
+   }
+  },
+  "background": {
+   "radial": [
+    "#14635a",
+    "#0a3a37"
+   ],
+   "center": [
+    50,
+    40
+   ],
+   "texture": {
+    "name": "pattern-khatam",
+    "opacity": 16,
+    "tint": "#e9c46a"
+   }
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "shape": "circle",
+    "at": "center",
+    "offset": [
+     0,
+     -30
+    ],
+    "width": 760,
+    "height": 760,
+    "fill": "#0a3a37b3",
+    "stroke": {
+     "width": 4,
+     "color": "$accent"
+    },
+    "name": "disc"
+   },
+   {
+    "type": "group",
+    "at": "center",
+    "offset": [
+     0,
+     -30
+    ],
+    "gap": 52,
+    "align": "center",
+    "name": "words",
+    "elements": [
+     {
+      "type": "icon",
+      "src": "phosphor:moon-stars-duotone",
+      "size": 170,
+      "color": "$accent"
+     },
+     {
+      "type": "text",
+      "fit": [
+       52,
+       130
+      ],
+      "maxLines": 2,
+      "width": 600,
+      "align": "center",
+      "weight": 700,
+      "color": "$accent",
+      "lineHeight": {
+       "en": 1.15,
+       "ar": 1.5
+      },
+      "name": "title",
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "width": 540,
+      "align": "center",
+      "maxLines": 3,
+      "name": "text",
+      "text": "{{text}}"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "fit": [
+     26,
+     36
+    ],
+    "at": "bottom",
+    "name": "from",
+    "width": "fill",
+    "align": "center",
+    "maxLines": 1,
+    "text": "{{from}}"
+   }
+  ],
+  "variants": [
+   {
+    "name": "story",
+    "size": "story"
+   }
+  ]
+ }
+}

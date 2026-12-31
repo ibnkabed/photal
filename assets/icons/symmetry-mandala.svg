@@ -1,0 +1,19 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 30.81 30.81"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2.41"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <circle cx="15.405" cy="15.405" r="13.4" />
+  <line x1="15.40" y1="11.40" x2="15.40" y2="2.40" />
+  <line x1="18.87" y1="13.40" x2="26.66" y2="8.90" />
+  <line x1="18.87" y1="17.40" x2="26.66" y2="21.90" />
+  <line x1="15.40" y1="19.41" x2="15.41" y2="28.41" />
+  <line x1="11.94" y1="17.41" x2="4.15" y2="21.91" />
+  <line x1="11.94" y1="13.40" x2="4.15" y2="8.90" />
+</svg>

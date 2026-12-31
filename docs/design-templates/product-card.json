@@ -1,0 +1,258 @@
+{
+ "about": {
+  "en": "A product with its name, price and points",
+  "ar": "منتج باسمه وسعره ومزاياه"
+ },
+ "slots": {
+  "title": {
+   "en": "Everyday backpack",
+   "ar": "حقيبة كل يوم"
+  },
+  "price": {
+   "en": "149",
+   "ar": "١٤٩ ريالًا"
+  },
+  "points": {
+   "rows": true,
+   "en": [
+    "Water resistant",
+    "Laptop sleeve",
+    "Two year warranty"
+   ],
+   "ar": [
+    "مقاومة للماء",
+    "جيب للحاسوب",
+    "ضمان سنتين"
+   ]
+  },
+  "button": {
+   "en": "Order now",
+   "ar": "اطلبها الآن"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 70,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#1b1f2a",
+    "accent": "#c83f14",
+    "muted": "#5c6472"
+   }
+  },
+  "background": {
+   "linear": [
+    "#f4f1ea",
+    "#e7e0d3"
+   ],
+   "angle": 160
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      600,
+      110,
+      410,
+      620
+     ],
+     "ar": [
+      70,
+      110,
+      410,
+      620
+     ]
+    },
+    "radius": 48,
+    "fill": {
+     "linear": [
+      "#ffffff",
+      "#d9d0bf"
+     ],
+     "angle": 170
+    },
+    "shadow": "soft",
+    "name": "stage"
+   },
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": {
+     "en": [
+      600,
+      110,
+      410,
+      620
+     ],
+     "ar": [
+      70,
+      110,
+      410,
+      620
+     ]
+    },
+    "radius": 48,
+    "name": "photo"
+   },
+   {
+    "type": "icon",
+    "src": "phosphor:backpack-duotone",
+    "size": 320,
+    "color": "$accent",
+    "box": {
+     "en": [
+      645,
+      260,
+      320,
+      320
+     ],
+     "ar": [
+      115,
+      260,
+      320,
+      320
+     ]
+    },
+    "name": "drawing",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "box": {
+     "en": [
+      70,
+      130,
+      480,
+      600
+     ],
+     "ar": [
+      530,
+      130,
+      480,
+      600
+     ]
+    },
+    "gap": 64,
+    "name": "words",
+    "elements": [
+     {
+      "type": "text",
+      "fit": {
+       "en": [
+        40,
+        86
+       ],
+       "ar": [
+        40,
+        80
+       ]
+      },
+      "maxLines": 3,
+      "width": "fill",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "group",
+      "gap": 24,
+      "name": "points",
+      "width": "fill",
+      "elements": [
+       {
+        "repeat": "points",
+        "type": "group",
+        "layout": "row",
+        "gap": 16,
+        "width": "fill",
+        "elements": [
+         {
+          "type": "icon",
+          "src": "phosphor:check-circle-fill",
+          "size": 36,
+          "color": "$accent"
+         },
+         {
+          "type": "text",
+          "size": 31,
+          "color": "$muted",
+          "grow": 1,
+          "maxLines": 2,
+          "text": "{{1}}"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "at": "bottom",
+    "width": "fill",
+    "justify": "between",
+    "offset": [
+     0,
+     -40
+    ],
+    "name": "foot",
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       44,
+       104
+      ],
+      "maxLines": 1,
+      "width": 480,
+      "weight": 800,
+      "color": "$accent",
+      "name": "price",
+      "text": "{{price}}"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "fill": "$text",
+      "radius": "full",
+      "padding": [
+       30,
+       52
+      ],
+      "name": "button",
+      "elements": [
+       {
+        "type": "text",
+        "size": 38,
+        "weight": 700,
+        "color": "#ffffff",
+        "text": "{{button}}"
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

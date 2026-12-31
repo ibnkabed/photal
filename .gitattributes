@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.psd binary
+*.pcraft binary
+*.bin binary
+*.gz binary
+*.icc binary
+*.ttf binary
+*.zip binary

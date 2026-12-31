@@ -1,0 +1,391 @@
+{
+ "about": {
+  "en": "A weekly timetable: a row for each day",
+  "ar": "جدول أسبوعي: صف لكل يوم"
+ },
+ "slots": {
+  "title": {
+   "en": "Weekly timetable",
+   "ar": "الجدول الأسبوعي"
+  },
+  "lead": {
+   "en": "Class 2 A",
+   "ar": "الصف الثاني أ"
+  },
+  "hours": {
+   "rows": true,
+   "en": [
+    "|8:00|9:00|10:00|11:00|12:00"
+   ],
+   "ar": [
+    "|٨:٠٠|٩:٠٠|١٠:٠٠|١١:٠٠|١٢:٠٠"
+   ]
+  },
+  "days": {
+   "rows": true,
+   "en": [
+    "Sunday|Maths|Science|Arabic|English|Sport",
+    "Monday|English|Maths|History|Science|Art",
+    "Tuesday|Science|Arabic|Maths|Computer|Library",
+    "Wednesday|Arabic|English|Science|Maths|Sport",
+    "Thursday|History|Maths|English|Arabic|Activity"
+   ],
+   "ar": [
+    "الأحد|رياضيات|علوم|لغتي|إنجليزي|بدنية",
+    "الاثنين|إنجليزي|رياضيات|تاريخ|علوم|فنية",
+    "الثلاثاء|علوم|لغتي|رياضيات|حاسب|مكتبة",
+    "الأربعاء|لغتي|إنجليزي|علوم|رياضيات|بدنية",
+    "الخميس|تاريخ|رياضيات|إنجليزي|لغتي|نشاط"
+   ]
+  }
+ },
+ "spec": {
+  "size": "a4-landscape",
+  "direction": "{{dir}}",
+  "margin": "5%",
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#1e293b",
+    "accent": "#2563eb",
+    "muted": "#64748b"
+   },
+   "text": {
+    "cell": {
+     "fit": [
+      36,
+      62
+     ],
+     "maxLines": 1,
+     "align": "center",
+     "weight": 600
+    },
+    "hour": {
+     "fit": [
+      36,
+      56
+     ],
+     "maxLines": 1,
+     "align": "center",
+     "weight": 700,
+     "color": "#ffffff"
+    }
+   }
+  },
+  "background": "#f8fafc",
+  "elements": [
+   {
+    "type": "group",
+    "layout": "row",
+    "at": "top",
+    "width": "fill",
+    "justify": "between",
+    "name": "head",
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       90,
+       150
+      ],
+      "maxLines": 1,
+      "weight": 800,
+      "name": "title",
+      "width": "66%",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "size": 76,
+      "color": "$accent",
+      "weight": 700,
+      "name": "lead",
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "at": "bottom",
+    "width": "fill",
+    "height": "80%",
+    "gap": 24,
+    "align": "stretch",
+    "name": "table",
+    "elements": [
+     {
+      "repeat": "hours",
+      "type": "group",
+      "layout": "row",
+      "width": "fill",
+      "height": 150,
+      "fill": "$accent",
+      "radius": 28,
+      "align": "center",
+      "elements": [
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{1}}",
+          "if": "1"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{2}}",
+          "if": "2"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{3}}",
+          "if": "3"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{4}}",
+          "if": "4"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{5}}",
+          "if": "5"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "hour",
+          "width": "fill",
+          "text": "{{6}}",
+          "if": "6"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "repeat": "days",
+      "type": "group",
+      "layout": "row",
+      "width": "fill",
+      "grow": 1,
+      "fill": "#ffffff",
+      "radius": 28,
+      "align": "center",
+      "stroke": {
+       "width": 3,
+       "color": "#e2e8f0"
+      },
+      "elements": [
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "color": "$accent",
+          "weight": 800,
+          "text": "{{1}}",
+          "if": "1"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "text": "{{2}}",
+          "if": "2"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "text": "{{3}}",
+          "if": "3"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "text": "{{4}}",
+          "if": "4"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "text": "{{5}}",
+          "if": "5"
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "grow": 1,
+        "width": 100,
+        "padding": [
+         0,
+         14
+        ],
+        "align": "center",
+        "justify": "center",
+        "height": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "cell",
+          "width": "fill",
+          "text": "{{6}}",
+          "if": "6"
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

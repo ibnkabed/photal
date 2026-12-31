@@ -1,0 +1,246 @@
+{
+ "about": {
+  "en": "Two pictures side by side, before and after",
+  "ar": "صورتان جنبًا إلى جنب، قبل وبعد"
+ },
+ "slots": {
+  "title": {
+   "en": "One weekend, one room",
+   "ar": "غرفة واحدة في عطلة واحدة"
+  },
+  "first": {
+   "en": "Before",
+   "ar": "قبل"
+  },
+  "second": {
+   "en": "After",
+   "ar": "بعد"
+  },
+  "before": {
+   "file": true
+  },
+  "after": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 0,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#22c55e",
+    "ink": "#0b1220"
+   }
+  },
+  "background": "#0b1220",
+  "elements": [
+   {
+    "type": "image",
+    "if": "before",
+    "src": "{{before}}",
+    "box": {
+     "en": [
+      0,
+      190,
+      536,
+      890
+     ],
+     "ar": [
+      544,
+      190,
+      536,
+      890
+     ]
+    },
+    "name": "before"
+   },
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      0,
+      190,
+      536,
+      890
+     ],
+     "ar": [
+      544,
+      190,
+      536,
+      890
+     ]
+    },
+    "fill": "#64748b",
+    "texture": {
+     "name": "concrete",
+     "opacity": 80
+    },
+    "name": "before ground",
+    "unless": "before"
+   },
+   {
+    "type": "image",
+    "if": "after",
+    "src": "{{after}}",
+    "box": {
+     "en": [
+      544,
+      190,
+      536,
+      890
+     ],
+     "ar": [
+      0,
+      190,
+      536,
+      890
+     ]
+    },
+    "name": "after"
+   },
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      544,
+      190,
+      536,
+      890
+     ],
+     "ar": [
+      0,
+      190,
+      536,
+      890
+     ]
+    },
+    "fill": "#d9c3a0",
+    "texture": {
+     "name": "wood-light",
+     "opacity": 90
+    },
+    "name": "after ground",
+    "unless": "after"
+   },
+   {
+    "type": "text",
+    "box": [
+     60,
+     40,
+     960,
+     110
+    ],
+    "fit": [
+     44,
+     76
+    ],
+    "maxLines": 1,
+    "align": "center",
+    "valign": "center",
+    "weight": 800,
+    "name": "title",
+    "text": "{{title}}"
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "box": {
+     "en": [
+      148,
+      960,
+      240,
+      84
+     ],
+     "ar": [
+      692,
+      960,
+      240,
+      84
+     ]
+    },
+    "fill": "#ffffff",
+    "radius": "full",
+    "justify": "center",
+    "name": "first",
+    "elements": [
+     {
+      "type": "text",
+      "size": 42,
+      "weight": 800,
+      "color": "$ink",
+      "text": "{{first}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "box": {
+     "en": [
+      692,
+      960,
+      240,
+      84
+     ],
+     "ar": [
+      148,
+      960,
+      240,
+      84
+     ]
+    },
+    "fill": "$accent",
+    "radius": "full",
+    "justify": "center",
+    "name": "second",
+    "elements": [
+     {
+      "type": "text",
+      "size": 42,
+      "weight": 800,
+      "color": "$ink",
+      "text": "{{second}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "box": [
+     485,
+     580,
+     110,
+     110
+    ],
+    "fill": "#ffffff",
+    "radius": "full",
+    "align": "center",
+    "justify": "center",
+    "shadow": "medium",
+    "name": "arrow",
+    "elements": [
+     {
+      "type": "icon",
+      "src": {
+       "en": "phosphor:arrow-right-bold",
+       "ar": "phosphor:arrow-left-bold"
+      },
+      "size": 52,
+      "color": "$ink"
+     }
+    ]
+   }
+  ]
+ }
+}

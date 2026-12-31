@@ -1,0 +1,126 @@
+{
+ "about": {
+  "en": "A quotation and who said it",
+  "ar": "اقتباس وقائله"
+ },
+ "slots": {
+  "quote": {
+   "en": "We do not remember days, we remember moments.",
+   "ar": "لا تبقى الأيام في الذاكرة، بل تبقى اللحظات."
+  },
+  "name": {
+   "en": "From an old notebook",
+   "ar": "من دفتر قديم"
+  },
+  "role": {
+   "en": "Page 12",
+   "ar": "الصفحة ١٢"
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 110,
+  "theme": {
+   "font": {
+    "en": [
+     "Playfair Display",
+     "Amiri"
+    ],
+    "ar": [
+     "Amiri",
+     "Playfair Display"
+    ]
+   },
+   "colors": {
+    "text": "#2b2118",
+    "accent": "#a3472a",
+    "muted": "#5f4c3c"
+   },
+   "text": {
+    "quote": {
+     "weight": {
+      "en": 700,
+      "ar": 700
+     },
+     "fit": [
+      48,
+      110
+     ],
+     "lineHeight": {
+      "en": 1.25,
+      "ar": 1.6
+     }
+    }
+   }
+  },
+  "background": {
+   "color": "#f6efe2",
+   "texture": {
+    "name": "paper-warm",
+    "opacity": 45,
+    "blend": "multiply"
+   }
+  },
+  "elements": [
+   {
+    "type": "icon",
+    "src": "phosphor:quotes-fill",
+    "size": 150,
+    "color": "$accent",
+    "at": "top",
+    "name": "mark"
+   },
+   {
+    "type": "text",
+    "style": "quote",
+    "name": "quote",
+    "box": [
+     "10%",
+     "25%",
+     "80%",
+     "49%"
+    ],
+    "align": "center",
+    "valign": "center",
+    "maxLines": 7,
+    "text": "{{quote}}"
+   },
+   {
+    "type": "group",
+    "at": "bottom",
+    "gap": 20,
+    "align": "center",
+    "name": "who",
+    "elements": [
+     {
+      "type": "shape",
+      "shape": "line",
+      "width": 120,
+      "thickness": 4,
+      "fill": "$accent",
+      "name": "rule"
+     },
+     {
+      "type": "text",
+      "size": 40,
+      "weight": 700,
+      "text": "{{name}}"
+     },
+     {
+      "type": "text",
+      "size": 30,
+      "color": "$muted",
+      "text": "{{role}}"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "name": "story",
+    "size": "story"
+   }
+  ]
+ }
+}

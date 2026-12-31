@@ -1,0 +1,247 @@
+{
+ "about": {
+  "en": "A phone story with one clear action",
+  "ar": "قصة للجوال بدعوة واحدة واضحة"
+ },
+ "slots": {
+  "kicker": {
+   "en": "New",
+   "ar": "جديد"
+  },
+  "title": {
+   "en": "The autumn collection is here",
+   "ar": "وصلت مجموعة الخريف"
+  },
+  "lead": {
+   "en": "Warm colours, light fabrics, made to last.",
+   "ar": "ألوان دافئة وأقمشة خفيفة تدوم."
+  },
+  "button": {
+   "en": "See it now",
+   "ar": "شاهدها الآن"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "story",
+  "direction": "{{dir}}",
+  "margin": [
+   230,
+   90,
+   250,
+   90
+  ],
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#f59e0b",
+    "ink": "#231407"
+   },
+   "text": {
+    "title": {
+     "weight": 800,
+     "fit": [
+      84,
+      140
+     ],
+     "lineHeight": {
+      "en": 1.12,
+      "ar": 1.45
+     }
+    },
+    "body": {
+     "size": 46,
+     "lineHeight": 1.5
+    }
+   }
+  },
+  "background": {
+   "linear": [
+    "#7c2d12",
+    "#b45309",
+    "#431407"
+   ],
+   "angle": 165
+  },
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "if": "photo",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": {
+     "linear": [
+      [
+       0,
+       "#14080455"
+      ],
+      [
+       45,
+       "#14080433"
+      ],
+      [
+       70,
+       "#140804b3"
+      ],
+      [
+       100,
+       "#140804f2"
+      ]
+     ]
+    },
+    "name": "scrim"
+   },
+   {
+    "type": "shape",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": "#00000000",
+    "texture": {
+     "name": "linen",
+     "opacity": 30,
+     "blend": "soft-light"
+    },
+    "name": "ground",
+    "unless": "photo"
+   },
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": [
+     290,
+     230,
+     500,
+     500
+    ],
+    "fill": "#fde68a22",
+    "stroke": {
+     "width": 3,
+     "color": "#fde68a88"
+    },
+    "name": "ring",
+    "unless": "photo"
+   },
+   {
+    "type": "icon",
+    "src": "phosphor:leaf-duotone",
+    "size": 320,
+    "color": "#fde68a",
+    "box": [
+     380,
+     320,
+     320,
+     320
+    ],
+    "name": "leaf",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "at": "bottom",
+    "width": "fill",
+    "gap": 60,
+    "name": "words",
+    "elements": [
+     {
+      "type": "group",
+      "layout": "row",
+      "fill": "$accent",
+      "radius": "full",
+      "padding": [
+       14,
+       34
+      ],
+      "elements": [
+       {
+        "type": "text",
+        "size": 36,
+        "weight": 700,
+        "color": "$ink",
+        "text": "{{kicker}}"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "maxLines": 4,
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "name": "lead",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{lead}}"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "gap": 18,
+      "fill": "#ffffff",
+      "radius": "full",
+      "padding": [
+       32,
+       58
+      ],
+      "name": "button",
+      "elements": [
+       {
+        "type": "text",
+        "size": 42,
+        "weight": 700,
+        "color": "$ink",
+        "text": "{{button}}"
+       },
+       {
+        "type": "icon",
+        "src": {
+         "en": "phosphor:arrow-right-bold",
+         "ar": "phosphor:arrow-left-bold"
+        },
+        "size": 42,
+        "color": "$ink"
+       }
+      ],
+      "if": "button"
+     }
+    ]
+   }
+  ]
+ }
+}

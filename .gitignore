@@ -1,0 +1,9 @@
+/target/
+/dist/
+/corpus/
+/cloud-artifacts/
+/exports/
+__pycache__/
+# local tool files stay out of Git
+.guardian-*
+/backups/

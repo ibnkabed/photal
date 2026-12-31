@@ -1,0 +1,179 @@
+{
+ "about": {
+  "en": "The cover of a report",
+  "ar": "غلاف تقرير"
+ },
+ "slots": {
+  "title": {
+   "en": "Annual Report",
+   "ar": "التقرير السنوي"
+  },
+  "year": {
+   "en": "2027",
+   "ar": "٢٠٢٧"
+  },
+  "lead": {
+   "en": "Results, lessons and the plan for the next year",
+   "ar": "النتائج والدروس وخطة العام القادم"
+  },
+  "org": {
+   "en": "Organisation name",
+   "ar": "اسم الجهة"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "a4",
+  "direction": "{{dir}}",
+  "margin": "8%",
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#0b2545",
+    "accent": "#13795b",
+    "muted": "#4a5d78"
+   }
+  },
+  "background": "#ffffff",
+  "elements": [
+   {
+    "type": "shape",
+    "box": [
+     0,
+     0,
+     "100%",
+     "54%"
+    ],
+    "fill": {
+     "linear": [
+      "#0b2545",
+      "$accent"
+     ],
+     "angle": 145
+    },
+    "texture": {
+     "name": "pattern-hex",
+     "opacity": 12,
+     "tint": "#ffffff"
+    },
+    "name": "top"
+   },
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": [
+     0,
+     0,
+     "100%",
+     "54%"
+    ],
+    "name": "photo"
+   },
+   {
+    "type": "text",
+    "size": 620,
+    "weight": 900,
+    "color": "#ffffff",
+    "at": "top",
+    "offset": [
+     0,
+     "14%"
+    ],
+    "name": "year",
+    "tracking": -20,
+    "width": "fill",
+    "align": "center",
+    "maxLines": 1,
+    "fit": [
+     300,
+     620
+    ],
+    "text": "{{year}}",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "box": [
+     "8%",
+     "59%",
+     "84%",
+     "29%"
+    ],
+    "gap": 112,
+    "name": "words",
+    "elements": [
+     {
+      "type": "shape",
+      "width": 260,
+      "height": 26,
+      "fill": "$accent",
+      "radius": "full"
+     },
+     {
+      "type": "text",
+      "fit": {
+       "en": [
+        170,
+        310
+       ],
+       "ar": [
+        150,
+        220
+       ]
+      },
+      "maxLines": 2,
+      "width": "fill",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "size": 150,
+      "weight": 700,
+      "color": "$accent",
+      "text": "{{year}}",
+      "if": "photo"
+     },
+     {
+      "type": "text",
+      "size": 84,
+      "color": "$muted",
+      "width": "fill",
+      "maxLines": 3,
+      "lineHeight": 1.6,
+      "name": "lead",
+      "text": "{{lead}}"
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "size": 70,
+    "weight": 700,
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "name": "org",
+    "text": "{{org}}"
+   }
+  ]
+ }
+}

@@ -1,0 +1,211 @@
+{
+ "about": {
+  "en": "A social post: a photo or colour with a title over it",
+  "ar": "منشور اجتماعي: صورة أو لون وعنوان فوقه"
+ },
+ "slots": {
+  "title": {
+   "en": "Small habits, big change",
+   "ar": "عادات صغيرة، تغيير كبير"
+  },
+  "lead": {
+   "en": "Ten minutes a day is enough to start.",
+   "ar": "عشر دقائق في اليوم تكفي للبداية."
+  },
+  "handle": {
+   "en": "@yourname",
+   "ar": "@اسمك"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "post",
+  "direction": "{{dir}}",
+  "margin": 84,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#ffffff",
+    "accent": "#ff7a59"
+   },
+   "text": {
+    "title": {
+     "weight": 800,
+     "fit": {
+      "en": [
+       76,
+       150
+      ],
+      "ar": [
+       70,
+       118
+      ]
+     },
+     "lineHeight": {
+      "en": 1.12,
+      "ar": 1.45
+     }
+    },
+    "body": {
+     "size": 40,
+     "lineHeight": 1.5
+    }
+   }
+  },
+  "background": {
+   "linear": [
+    "#312e81",
+    "#6d28d9"
+   ],
+   "angle": 150
+  },
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "if": "photo",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": {
+     "linear": [
+      [
+       0,
+       "#0b0b1a40"
+      ],
+      [
+       45,
+       "#0b0b1a80"
+      ],
+      [
+       100,
+       "#0b0b1ae6"
+      ]
+     ]
+    },
+    "name": "scrim"
+   },
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": [
+     "68%",
+     "-24%",
+     560,
+     560
+    ],
+    "fill": "$accent",
+    "opacity": 90,
+    "name": "disc",
+    "unless": "photo"
+   },
+   {
+    "type": "shape",
+    "shape": "circle",
+    "box": [
+     "58%",
+     "14%",
+     200,
+     200
+    ],
+    "fill": "#ffffff22",
+    "name": "disc 2",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "at": "bottom",
+    "width": "fill",
+    "gap": 60,
+    "name": "words",
+    "elements": [
+     {
+      "type": "shape",
+      "width": 110,
+      "height": 14,
+      "radius": "full",
+      "fill": "$accent",
+      "name": "mark"
+     },
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "name": "lead",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{lead}}"
+     },
+     {
+      "type": "text",
+      "size": 32,
+      "weight": 600,
+      "color": "#ffffffcc",
+      "name": "handle",
+      "text": "{{handle}}"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "name": "portrait",
+    "size": "portrait"
+   },
+   {
+    "name": "og",
+    "size": "og",
+    "margin": 60,
+    "elements": {
+     "disc": null,
+     "disc 2": null
+    },
+    "theme": {
+     "text": {
+      "title": {
+       "fit": [
+        52,
+        92
+       ]
+      },
+      "body": {
+       "size": 30
+      }
+     }
+    }
+   }
+  ]
+ }
+}

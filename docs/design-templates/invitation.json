@@ -1,0 +1,209 @@
+{
+ "about": {
+  "en": "An invitation to a wedding, a party or an opening",
+  "ar": "دعوة زواج أو حفل أو افتتاح"
+ },
+ "slots": {
+  "opening": {
+   "en": "With joy we invite you to",
+   "ar": "يسرّنا دعوتكم لحضور"
+  },
+  "title": {
+   "en": "Lina & Omar",
+   "ar": "حفل زواج لينا وعمر"
+  },
+  "text": {
+   "en": "Join us for an evening of celebration.",
+   "ar": "شاركونا فرحة المساء، حضوركم يسعدنا."
+  },
+  "date": {
+   "en": "Thursday, 6 May",
+   "ar": "الخميس، ٦ مايو"
+  },
+  "time": {
+   "en": "8:00 pm",
+   "ar": "٨:٠٠ مساءً"
+  },
+  "place": {
+   "en": "The Garden Hall",
+   "ar": "قاعة الحديقة"
+  }
+ },
+ "spec": {
+  "size": "portrait",
+  "direction": "{{dir}}",
+  "margin": 150,
+  "theme": {
+   "font": {
+    "en": [
+     "Playfair Display",
+     "Amiri"
+    ],
+    "ar": [
+     "Amiri",
+     "Playfair Display"
+    ]
+   },
+   "colors": {
+    "text": "#3b2a20",
+    "accent": "#8a6424",
+    "muted": "#6a5645"
+   },
+   "text": {
+    "body": {
+     "size": 40,
+     "lineHeight": 1.6,
+     "color": "$muted"
+    }
+   }
+  },
+  "background": {
+   "color": "#faf4e8",
+   "texture": {
+    "name": "paper-cotton",
+    "opacity": 40,
+    "blend": "multiply"
+   }
+  },
+  "elements": [
+   {
+    "type": "shape",
+    "box": [
+     44,
+     44,
+     992,
+     1262
+    ],
+    "radius": [
+     480,
+     480,
+     20,
+     20
+    ],
+    "stroke": {
+     "width": 4,
+     "color": "$accent",
+     "position": "inside"
+    },
+    "name": "arch"
+   },
+   {
+    "type": "shape",
+    "box": [
+     64,
+     64,
+     952,
+     1222
+    ],
+    "radius": [
+     464,
+     464,
+     10,
+     10
+    ],
+    "stroke": {
+     "width": 2,
+     "color": "$accent/60",
+     "position": "inside"
+    },
+    "name": "inner arch"
+   },
+   {
+    "type": "group",
+    "at": "center",
+    "offset": [
+     0,
+     40
+    ],
+    "width": "fill",
+    "gap": 52,
+    "align": "center",
+    "name": "words",
+    "elements": [
+     {
+      "type": "icon",
+      "src": "phosphor:flower-lotus-duotone",
+      "size": 150,
+      "color": "$accent"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "name": "opening",
+      "text": "{{opening}}"
+     },
+     {
+      "type": "text",
+      "fit": {
+       "en": [
+        60,
+        140
+       ],
+       "ar": [
+        60,
+        116
+       ]
+      },
+      "maxLines": 2,
+      "width": "fill",
+      "align": "center",
+      "weight": 700,
+      "color": "$accent",
+      "lineHeight": {
+       "en": 1.15,
+       "ar": 1.5
+      },
+      "name": "title",
+      "text": "{{title}}"
+     },
+     {
+      "type": "text",
+      "style": "body",
+      "width": "fill",
+      "align": "center",
+      "maxLines": 3,
+      "text": "{{text}}"
+     },
+     {
+      "type": "shape",
+      "shape": "line",
+      "width": 180,
+      "thickness": 3,
+      "fill": "$accent"
+     },
+     {
+      "type": "text",
+      "size": 50,
+      "weight": 700,
+      "text": "{{date}}"
+     },
+     {
+      "type": "text",
+      "size": 44,
+      "weight": 700,
+      "text": "{{time}}"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "gap": 14,
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:map-pin-line",
+        "size": 40,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "size": 42,
+        "text": "{{place}}"
+       }
+      ],
+      "if": "place"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "about": {
+  "en": "A slide of up to four big numbers",
+  "ar": "شريحة بأربعة أرقام كبيرة على الأكثر"
+ },
+ "slots": {
+  "title": {
+   "en": "The quarter in numbers",
+   "ar": "الربع في أرقام"
+  },
+  "numbers": {
+   "rows": true,
+   "en": [
+    "48K|Active users|+12%",
+    "94%|Satisfied|+3%",
+    "1.9M|Revenue|+8%"
+   ],
+   "ar": [
+    "٤٨ ألفًا|مستخدم نشط|+١٢٪",
+    "٩٤٪|راضون|+٣٪",
+    "١٫٩ مليون|الإيراد|+٨٪"
+   ]
+  },
+  "note": {
+   "en": "Compared with the quarter before",
+   "ar": "مقارنة بالربع السابق"
+  }
+ },
+ "spec": {
+  "size": "slide",
+  "direction": "{{dir}}",
+  "margin": 110,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#0f172a",
+    "muted": "#52607a",
+    "accent": "#4f46e5"
+   }
+  },
+  "background": {
+   "linear": [
+    "#eef2ff",
+    "#f8fafc"
+   ],
+   "angle": 160
+  },
+  "elements": [
+   {
+    "type": "group",
+    "gap": 30,
+    "width": "fill",
+    "name": "head",
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       52,
+       84
+      ],
+      "maxLines": 2,
+      "width": "fill",
+      "weight": 800,
+      "name": "title",
+      "lineHeight": {
+       "en": 1.12,
+       "ar": 1.45
+      },
+      "text": "{{title}}"
+     },
+     {
+      "type": "shape",
+      "width": 120,
+      "height": 10,
+      "radius": "full",
+      "fill": "$accent",
+      "name": "mark"
+     }
+    ],
+    "at": {
+     "en": "top-left",
+     "ar": "top-right"
+    }
+   },
+   {
+    "type": "group",
+    "layout": "row",
+    "at": "center",
+    "offset": [
+     0,
+     60
+    ],
+    "width": "fill",
+    "gap": 36,
+    "align": "stretch",
+    "name": "cards",
+    "elements": [
+     {
+      "repeat": "numbers",
+      "type": "group",
+      "grow": 1,
+      "padding": 52,
+      "gap": 40,
+      "fill": "#ffffff",
+      "radius": 32,
+      "shadow": "soft",
+      "elements": [
+       {
+        "type": "text",
+        "size": 34,
+        "weight": 600,
+        "color": "$muted",
+        "width": "fill",
+        "maxLines": 1,
+        "text": "{{2}}"
+       },
+       {
+        "type": "text",
+        "fit": [
+         56,
+         120
+        ],
+        "weight": 800,
+        "width": "fill",
+        "maxLines": 1,
+        "name": "number {{#}}",
+        "text": "{{1}}"
+       },
+       {
+        "type": "text",
+        "size": 34,
+        "weight": 700,
+        "color": "$accent",
+        "text": "{{3}}",
+        "if": "3"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "type": "text",
+    "size": 28,
+    "color": "$muted",
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "name": "note",
+    "text": "{{note}}"
+   }
+  ]
+ }
+}

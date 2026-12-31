@@ -1,0 +1,223 @@
+{
+ "about": {
+  "en": "The head of a school worksheet, room under it to write",
+  "ar": "رأس ورقة عمل مدرسية وتحته مساحة للكتابة"
+ },
+ "slots": {
+  "title": {
+   "en": "Worksheet: fractions",
+   "ar": "ورقة عمل: الكسور"
+  },
+  "subject": {
+   "en": "Mathematics",
+   "ar": "الرياضيات"
+  },
+  "school": {
+   "en": "School name",
+   "ar": "اسم المدرسة"
+  },
+  "class": {
+   "en": "Grade 4",
+   "ar": "الصف الرابع"
+  },
+  "goal": {
+   "en": "Compare two fractions with the same denominator.",
+   "ar": "أن يقارن الطالب بين كسرين لهما المقام نفسه."
+  }
+ },
+ "spec": {
+  "size": "a4",
+  "direction": "{{dir}}",
+  "margin": 170,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#1f2937",
+    "accent": "#0d9488",
+    "muted": "#4b5563"
+   },
+   "text": {
+    "s": {
+     "size": 54,
+     "color": "$muted"
+    },
+    "f": {
+     "size": 56,
+     "weight": 700
+    }
+   }
+  },
+  "background": "#ffffff",
+  "elements": [
+   {
+    "type": "group",
+    "at": "top",
+    "width": "fill",
+    "gap": 60,
+    "align": "stretch",
+    "name": "head",
+    "elements": [
+     {
+      "type": "group",
+      "layout": "row",
+      "width": "fill",
+      "justify": "between",
+      "elements": [
+       {
+        "type": "group",
+        "gap": 26,
+        "elements": [
+         {
+          "type": "text",
+          "style": "f",
+          "text": "{{school}}"
+         },
+         {
+          "type": "text",
+          "style": "s",
+          "text": "{{class}}"
+         }
+        ]
+       },
+       {
+        "type": "icon",
+        "src": "phosphor:graduation-cap-duotone",
+        "size": 190,
+        "color": "$accent"
+       },
+       {
+        "type": "group",
+        "gap": 26,
+        "align": "end",
+        "elements": [
+         {
+          "type": "text",
+          "style": "f",
+          "text": "{{subject}}"
+         },
+         {
+          "type": "text",
+          "style": "s",
+          "text": {
+           "en": "Date:   /   /",
+           "ar": "التاريخ:   /   /"
+          }
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "fill": "$accent",
+      "radius": 36,
+      "padding": [
+       56,
+       60
+      ],
+      "width": "fill",
+      "align": "center",
+      "elements": [
+       {
+        "type": "text",
+        "fit": [
+         80,
+         130
+        ],
+        "maxLines": 1,
+        "width": "fill",
+        "align": "center",
+        "weight": 800,
+        "color": "#ffffff",
+        "name": "title",
+        "lineHeight": {
+         "en": 1.12,
+         "ar": 1.45
+        },
+        "text": "{{title}}"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "width": "fill",
+      "gap": 30,
+      "align": "end",
+      "elements": [
+       {
+        "type": "text",
+        "style": "f",
+        "text": {
+         "en": "Name:",
+         "ar": "الاسم:"
+        }
+       },
+       {
+        "type": "shape",
+        "shape": "line",
+        "thickness": 4,
+        "fill": "#94a3b8",
+        "grow": 1
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "width": "fill",
+      "gap": 30,
+      "fill": "$accent/10",
+      "radius": 30,
+      "padding": [
+       40,
+       48
+      ],
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:target-duotone",
+        "size": 80,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "style": "s",
+        "grow": 1,
+        "maxLines": 2,
+        "lineHeight": 1.6,
+        "text": "{{goal}}"
+       }
+      ],
+      "if": "goal"
+     }
+    ]
+   },
+   {
+    "type": "shape",
+    "box": [
+     170,
+     1240,
+     2140,
+     2070
+    ],
+    "radius": 36,
+    "stroke": {
+     "width": 5,
+     "color": "$accent/60",
+     "position": "inside"
+    },
+    "name": "work"
+   }
+  ]
+ }
+}

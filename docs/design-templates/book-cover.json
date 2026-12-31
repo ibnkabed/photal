@@ -1,0 +1,201 @@
+{
+ "about": {
+  "en": "A book cover, 2:3",
+  "ar": "غلاف كتاب بنسبة ٢:٣"
+ },
+ "slots": {
+  "title": {
+   "en": "The Lighthouse Keeper",
+   "ar": "حارس المنارة"
+  },
+  "subtitle": {
+   "en": "A novel",
+   "ar": "رواية"
+  },
+  "author": {
+   "en": "Author name",
+   "ar": "اسم المؤلف"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "cover",
+  "direction": "{{dir}}",
+  "margin": "9%",
+  "theme": {
+   "font": {
+    "en": [
+     "Playfair Display",
+     "Amiri"
+    ],
+    "ar": [
+     "Amiri",
+     "Playfair Display"
+    ]
+   },
+   "colors": {
+    "text": "#f7efe0",
+    "accent": "#e0b25a"
+   },
+   "text": {
+    "title": {
+     "weight": 700,
+     "fit": [
+      90,
+      260
+     ],
+     "lineHeight": {
+      "en": 1.08,
+      "ar": 1.45
+     }
+    }
+   }
+  },
+  "background": {
+   "linear": [
+    "#0d2436",
+    "#16405a",
+    "#0a1a28"
+   ],
+   "angle": 175
+  },
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "if": "photo",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": {
+     "linear": [
+      [
+       0,
+       "#06121ccc"
+      ],
+      [
+       45,
+       "#06121c33"
+      ],
+      [
+       70,
+       "#06121c66"
+      ],
+      [
+       100,
+       "#06121cf2"
+      ]
+     ]
+    },
+    "name": "scrim"
+   },
+   {
+    "type": "shape",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": "#00000000",
+    "texture": {
+     "name": "leather-brown",
+     "opacity": 28,
+     "blend": "soft-light"
+    },
+    "name": "ground",
+    "unless": "photo"
+   },
+   {
+    "type": "shape",
+    "box": [
+     "5%",
+     "3.4%",
+     "90%",
+     "93.2%"
+    ],
+    "stroke": {
+     "width": 4,
+     "color": "$accent/70",
+     "position": "inside"
+    },
+    "name": "frame"
+   },
+   {
+    "type": "group",
+    "at": "top",
+    "width": "fill",
+    "gap": 100,
+    "align": "center",
+    "offset": [
+     0,
+     "3%"
+    ],
+    "name": "head",
+    "elements": [
+     {
+      "type": "text",
+      "size": 48,
+      "color": "$accent",
+      "weight": 400,
+      "name": "subtitle",
+      "text": "{{subtitle}}"
+     },
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "align": "center",
+      "maxLines": 4,
+      "text": "{{title}}"
+     }
+    ]
+   },
+   {
+    "type": "icon",
+    "src": "phosphor:lighthouse-duotone",
+    "size": 560,
+    "color": "$accent",
+    "at": "center",
+    "offset": [
+     0,
+     "10%"
+    ],
+    "name": "drawing",
+    "unless": "photo"
+   },
+   {
+    "type": "text",
+    "size": 68,
+    "weight": 700,
+    "at": "bottom",
+    "offset": [
+     0,
+     "-3%"
+    ],
+    "name": "author",
+    "width": "80%",
+    "align": "center",
+    "maxLines": 1,
+    "text": "{{author}}"
+   }
+  ]
+ }
+}

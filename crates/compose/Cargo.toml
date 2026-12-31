@@ -1,0 +1,28 @@
+[package]
+name = "photal-compose"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+photal-geom = { workspace = true }
+photal-color = { workspace = true }
+photal-raster = { workspace = true }
+photal-doc = { workspace = true }
+photal-vector = { workspace = true }
+photal-cms = { workspace = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+rayon = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+criterion = { workspace = true }
+photal-paint = { workspace = true }
+
+[[bench]]
+name = "compose"
+harness = false

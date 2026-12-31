@@ -1,0 +1,93 @@
+name: Windows
+
+# Tests Photal on Windows, builds photal.exe, photal-cli.exe and the installer, installs it as a user would, works in the
+# real window (tools/window_check.py), makes a film, uninstalls it, and keeps the installer and the pictures as artifacts.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: never
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  test:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ["-p photal-engine", "-p photal-ui-egui", "-p photal -p photal-cli -p xtask", "--exclude photal-engine --exclude photal-ui-egui --exclude photal --exclude photal-cli --exclude xtask --workspace"]
+    env:
+      CARGO_PROFILE_DEV_DEBUG: 0
+    steps:
+      - uses: actions/checkout@v4
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: ${{ strategy.job-index }}
+      - name: Test
+        shell: bash
+        run: |
+          choco install ffmpeg --no-progress -y > /dev/null
+          cargo test --locked ${{ matrix.part }} --lib --bins --tests --no-fail-fast 2>&1 | tee test.txt | grep -vE "^test .* ok$|Compiling|Downloaded" | tail -400
+          exit ${PIPESTATUS[0]}
+
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        shell: pwsh
+        run: choco install innosetup ffmpeg --no-progress -y | Select-Object -Last 3
+      - name: Build
+        shell: pwsh
+        run: packaging\windows\build.ps1
+      - name: Keep the installer
+        uses: actions/upload-artifact@v4
+        with:
+          name: Photal-Windows
+          path: |
+            dist/Photal-Setup.exe
+            dist/Photal-Setup.exe.sha256
+          if-no-files-found: error
+      - name: Install it
+        shell: pwsh
+        run: |
+          Start-Process dist\Photal-Setup.exe -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART', '/TASKS=path' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\Photal"
+          Get-ChildItem $app | Format-Table Name, Length
+          foreach ($f in 'photal.exe', 'photal-cli.exe', 'licenses\NOTICE', 'free-fonts\cairo', 'library\icons\index.json') { if (-not (Test-Path "$app\$f")) { throw "missing $f" } }
+          if (-not (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Photal.lnk")) { throw 'no Start menu entry' }
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -notlike "*$app*") { throw 'not on the PATH' }
+          & "$app\photal-cli.exe" --version
+      - name: Work in the window
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Photal"
+          python tools\window_check.py "$app\photal.exe" "$app\photal-cli.exe" shots
+          if ($LASTEXITCODE) { throw 'the window check failed' }
+          & "$app\photal-cli.exe" move --in examples\pictures\vase.jpg --kind push --out shots\move.mp4 --seconds 3
+          if ($LASTEXITCODE) { throw 'the film failed' }
+          & "$app\photal-cli.exe" look shots\move.mp4 --frames 4 --out shots\move.png
+          if ($LASTEXITCODE) { throw 'looking at the film failed' }
+      - name: Uninstall it
+        shell: pwsh
+        run: |
+          $app = "$env:LOCALAPPDATA\Programs\Photal"
+          Start-Process "$app\unins000.exe" -ArgumentList '/VERYSILENT', '/SUPPRESSMSGBOXES', '/NORESTART' -Wait
+          Start-Sleep 5
+          if (Test-Path "$app\photal.exe") { throw 'the program stayed' }
+          if (Test-Path "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Photal.lnk") { throw 'the Start menu entry stayed' }
+          if ([Environment]::GetEnvironmentVariable('Path', 'User') -like "*Programs\Photal*") { throw 'the PATH entry stayed' }
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-shots
+          path: |
+            shots/*.png
+            shots/*.mp4
+            shots/home/window.log

@@ -1,0 +1,14 @@
+{
+  "Windows": {
+    "version": [
+      ["Cargo.toml", "\\[workspace\\.package\\]\\nversion = \"([^\"]+)\""]
+    ],
+    "paths": ["Cargo.toml", "Cargo.lock", "apps", "crates", "assets", "free-fonts", "library", "docs", "packaging/windows"]
+  },
+  "Mac": {
+    "version": [
+      ["Cargo.toml", "\\[workspace\\.package\\]\\nversion = \"([^\"]+)\""]
+    ],
+    "paths": ["Cargo.toml", "Cargo.lock", "apps", "crates", "assets", "free-fonts", "library", "docs", "packaging/macos"]
+  }
+}

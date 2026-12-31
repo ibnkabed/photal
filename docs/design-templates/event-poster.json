@@ -1,0 +1,326 @@
+{
+ "about": {
+  "en": "An event poster with a photo or a drawn ground",
+  "ar": "ملصق فعالية بصورة أو خلفية مرسومة"
+ },
+ "slots": {
+  "kicker": {
+   "en": "Third season",
+   "ar": "الموسم الثالث"
+  },
+  "title": {
+   "en": "Nights under the stars",
+   "ar": "ليالٍ تحت النجوم"
+  },
+  "lead": {
+   "en": "Three evenings of music, poetry and stories around one fire.",
+   "ar": "ثلاث ليالٍ من الموسيقى والشعر والحكايات حول نار واحدة."
+  },
+  "place": {
+   "en": "Old Town Square",
+   "ar": "ساحة البلدة القديمة"
+  },
+  "date": {
+   "en": "12 – 14 February",
+   "ar": "١٢ – ١٤ فبراير"
+  },
+  "button": {
+   "en": "Book your seat",
+   "ar": "احجز مقعدك"
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "portrait",
+  "direction": "{{dir}}",
+  "margin": 80,
+  "theme": {
+   "font": {
+    "en": [
+     "Poppins",
+     "Cairo"
+    ],
+    "ar": [
+     "Alexandria",
+     "Poppins"
+    ]
+   },
+   "colors": {
+    "text": "#fff6e9",
+    "accent": "#ffc66e",
+    "ink": "#2a1530"
+   },
+   "text": {
+    "title": {
+     "weight": 800,
+     "fit": [
+      84,
+      160
+     ],
+     "lineHeight": {
+      "en": 1.12,
+      "ar": 1.45
+     },
+     "shadow": "medium"
+    },
+    "body": {
+     "size": 36,
+     "lineHeight": 1.55
+    }
+   }
+  },
+  "background": {
+   "linear": [
+    "#1b1440",
+    "#6b2a55",
+    "#c4623f"
+   ],
+   "angle": 180
+  },
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "name": "scrim",
+    "if": "photo",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "fill": {
+     "linear": [
+      [
+       0,
+       "#1a1238b3"
+      ],
+      [
+       45,
+       "#3a0f2a66"
+      ],
+      [
+       62,
+       "#2a0f2a66"
+      ],
+      [
+       100,
+       "#120a1eee"
+      ]
+     ]
+    }
+   },
+   {
+    "type": "group",
+    "name": "scene",
+    "box": [
+     0,
+     0,
+     "100%",
+     "100%"
+    ],
+    "elements": [
+     {
+      "type": "shape",
+      "shape": "circle",
+      "box": [
+       "60%",
+       "56%",
+       280,
+       280
+      ],
+      "fill": "#ffe9bd",
+      "glow": {
+       "blur": 120,
+       "color": "#ffc66e",
+       "opacity": 60
+      },
+      "name": "moon"
+     },
+     {
+      "type": "shape",
+      "path": "M0 1350 V900 C160 820 300 860 430 930 C600 1020 760 900 1080 960 V1350 Z",
+      "fill": "#4a1f4e",
+      "name": "far"
+     },
+     {
+      "type": "shape",
+      "path": "M0 1350 V1040 C220 960 380 1090 620 1060 C800 1040 930 980 1080 1020 V1350 Z",
+      "fill": "#2a1233",
+      "name": "near"
+     }
+    ],
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "name": "head",
+    "at": {
+     "en": "top-left",
+     "ar": "top-right"
+    },
+    "width": "fill",
+    "gap": 56,
+    "elements": [
+     {
+      "type": "text",
+      "style": "body",
+      "weight": 600,
+      "color": "$accent",
+      "name": "kicker",
+      "text": "{{kicker}}"
+     },
+     {
+      "type": "text",
+      "style": "title",
+      "name": "title",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{title}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "name": "foot",
+    "at": "bottom",
+    "width": "fill",
+    "gap": 40,
+    "align": "stretch",
+    "elements": [
+     {
+      "type": "text",
+      "style": "body",
+      "name": "lead",
+      "width": "fill",
+      "maxLines": 3,
+      "text": "{{lead}}"
+     },
+     {
+      "type": "shape",
+      "name": "rule",
+      "shape": "line",
+      "fill": "$text/35",
+      "thickness": 2
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "justify": "between",
+      "name": "row",
+      "elements": [
+       {
+        "type": "group",
+        "gap": 14,
+        "elements": [
+         {
+          "type": "group",
+          "layout": "row",
+          "gap": 16,
+          "elements": [
+           {
+            "type": "icon",
+            "src": "phosphor:map-pin-fill",
+            "size": 42,
+            "color": "$accent"
+           },
+           {
+            "type": "text",
+            "style": "body",
+            "weight": 600,
+            "text": "{{place}}"
+           }
+          ]
+         },
+         {
+          "type": "group",
+          "layout": "row",
+          "gap": 16,
+          "elements": [
+           {
+            "type": "icon",
+            "src": "phosphor:calendar-blank-fill",
+            "size": 42,
+            "color": "$accent"
+           },
+           {
+            "type": "text",
+            "style": "body",
+            "weight": 600,
+            "text": "{{date}}"
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "type": "group",
+        "name": "button",
+        "padding": [
+         30,
+         48
+        ],
+        "fill": "$accent",
+        "radius": "full",
+        "elements": [
+         {
+          "type": "text",
+          "style": "body",
+          "weight": 700,
+          "color": "$ink",
+          "text": "{{button}}"
+         }
+        ],
+        "if": "button"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "name": "a4",
+    "size": "a4",
+    "margin": 170,
+    "theme": {
+     "text": {
+      "title": {
+       "fit": [
+        200,
+        420
+       ]
+      },
+      "body": {
+       "size": 80
+      }
+     }
+    },
+    "background": {
+     "linear": [
+      "#1b1440",
+      "#5a2350",
+      "#7a3047"
+     ],
+     "angle": 180
+    },
+    "elements": {
+     "scene": null
+    }
+   }
+  ]
+ }
+}

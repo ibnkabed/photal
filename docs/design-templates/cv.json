@@ -1,0 +1,421 @@
+{
+ "about": {
+  "en": "A one page CV",
+  "ar": "سيرة ذاتية في صفحة"
+ },
+ "slots": {
+  "name": {
+   "en": "Noura Salem",
+   "ar": "نورة سالم"
+  },
+  "role": {
+   "en": "Project manager",
+   "ar": "مديرة مشاريع"
+  },
+  "about": {
+   "en": "Eight years of leading small teams to finish on time, with clear plans and calm meetings.",
+   "ar": "ثماني سنوات في قيادة فرق صغيرة تنجز في الوقت، بخطط واضحة واجتماعات هادئة."
+  },
+  "contact": {
+   "rows": true,
+   "en": [
+    "phosphor:phone|+000 000 0000",
+    "phosphor:envelope-simple|hello@example.com",
+    "phosphor:map-pin|City, Country"
+   ],
+   "ar": [
+    "phosphor:phone|٠٠٠٠ ٠٠٠ ٠٠٠",
+    "phosphor:envelope-simple|hello@example.com",
+    "phosphor:map-pin|المدينة، الدولة"
+   ]
+  },
+  "skills": {
+   "rows": true,
+   "en": [
+    "Planning|95",
+    "Budgeting|80",
+    "Public speaking|85",
+    "Data analysis|70"
+   ],
+   "ar": [
+    "التخطيط|٩٥",
+    "الميزانيات|٨٠",
+    "الإلقاء|٨٥",
+    "تحليل البيانات|٧٠"
+   ]
+  },
+  "work": {
+   "rows": true,
+   "en": [
+    "Project manager|2023 – now|Leads four projects and a team of nine.",
+    "Team coordinator|2020 – 2023|Built the schedule the whole office uses.",
+    "Assistant|2018 – 2020|Organised events for up to 300 guests."
+   ],
+   "ar": [
+    "مديرة مشاريع|٢٠٢٣ – الآن|تقود أربعة مشاريع وفريقًا من تسعة.",
+    "منسقة فريق|٢٠٢٠ – ٢٠٢٣|بنت الجدول الذي يعمل به المكتب كله.",
+    "مساعدة إدارية|٢٠١٨ – ٢٠٢٠|نظمت فعاليات لثلاثمئة ضيف."
+   ]
+  },
+  "study": {
+   "rows": true,
+   "en": [
+    "BA, Business administration|2018",
+    "Certificate, Project management|2021"
+   ],
+   "ar": [
+    "بكالوريوس إدارة أعمال|٢٠١٨",
+    "شهادة إدارة المشاريع|٢٠٢١"
+   ]
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "a4",
+  "direction": "{{dir}}",
+  "margin": 0,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#1c2733",
+    "accent": "#1f6f78",
+    "muted": "#566372"
+   },
+   "text": {
+    "h": {
+     "size": 76,
+     "weight": 800,
+     "color": "$accent"
+    },
+    "b": {
+     "size": 50,
+     "lineHeight": 1.55,
+     "color": "$muted"
+    },
+    "side": {
+     "size": 48,
+     "color": "#ffffff"
+    }
+   }
+  },
+  "background": "#ffffff",
+  "elements": [
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      0,
+      0,
+      820,
+      "100%"
+     ],
+     "ar": [
+      1660,
+      0,
+      820,
+      "100%"
+     ]
+    },
+    "fill": "$accent",
+    "name": "side"
+   },
+   {
+    "type": "group",
+    "box": {
+     "en": [
+      100,
+      150,
+      620,
+      3200
+     ],
+     "ar": [
+      1760,
+      150,
+      620,
+      3200
+     ]
+    },
+    "gap": 110,
+    "align": "center",
+    "name": "aside",
+    "elements": [
+     {
+      "type": "image",
+      "if": "photo",
+      "src": "{{photo}}",
+      "width": 480,
+      "height": 480,
+      "radius": "full",
+      "name": "photo"
+     },
+     {
+      "type": "group",
+      "width": 480,
+      "height": 480,
+      "radius": "full",
+      "fill": "#ffffffdd",
+      "align": "center",
+      "justify": "center",
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:user-fill",
+        "size": 280,
+        "color": "$accent"
+       }
+      ],
+      "unless": "photo"
+     },
+     {
+      "type": "group",
+      "gap": 40,
+      "width": "fill",
+      "name": "contact",
+      "elements": [
+       {
+        "repeat": "contact",
+        "type": "group",
+        "layout": "row",
+        "gap": 26,
+        "width": "fill",
+        "elements": [
+         {
+          "type": "icon",
+          "src": "{{1}}",
+          "size": 54,
+          "color": "#ffffff"
+         },
+         {
+          "type": "text",
+          "style": "side",
+          "grow": 1,
+          "maxLines": 2,
+          "fit": [
+           34,
+           46
+          ],
+          "width": "fill",
+          "text": "{{2}}"
+         }
+        ]
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "gap": 46,
+      "width": "fill",
+      "name": "skills",
+      "elements": [
+       {
+        "type": "text",
+        "size": 70,
+        "weight": 800,
+        "color": "#ffffff",
+        "text": {
+         "en": "Skills",
+         "ar": "المهارات"
+        }
+       },
+       {
+        "repeat": "skills",
+        "type": "group",
+        "gap": 24,
+        "width": "fill",
+        "elements": [
+         {
+          "type": "text",
+          "style": "side",
+          "text": "{{1}}"
+         },
+         {
+          "type": "group",
+          "layout": "row",
+          "width": "fill",
+          "height": 18,
+          "radius": "full",
+          "fill": "#ffffff44",
+          "align": "stretch",
+          "elements": [
+           {
+            "type": "shape",
+            "width": "{{2%}}",
+            "height": "fill",
+            "radius": "full",
+            "fill": "#ffffff"
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "if": "skills"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "box": {
+     "en": [
+      950,
+      190,
+      1390,
+      3130
+     ],
+     "ar": [
+      140,
+      190,
+      1390,
+      3130
+     ]
+    },
+    "gap": 120,
+    "name": "main",
+    "elements": [
+     {
+      "type": "group",
+      "gap": 44,
+      "width": "fill",
+      "elements": [
+       {
+        "type": "text",
+        "fit": [
+         80,
+         190
+        ],
+        "maxLines": 1,
+        "width": "fill",
+        "weight": 800,
+        "name": "name",
+        "lineHeight": {
+         "en": 1.12,
+         "ar": 1.45
+        },
+        "text": "{{name}}"
+       },
+       {
+        "type": "text",
+        "size": 76,
+        "color": "$accent",
+        "weight": 600,
+        "text": "{{role}}"
+       }
+      ]
+     },
+     {
+      "type": "text",
+      "style": "b",
+      "width": "fill",
+      "maxLines": 5,
+      "text": "{{about}}"
+     },
+     {
+      "type": "group",
+      "gap": 64,
+      "width": "fill",
+      "name": "work",
+      "elements": [
+       {
+        "type": "text",
+        "style": "h",
+        "text": {
+         "en": "Experience",
+         "ar": "الخبرات"
+        }
+       },
+       {
+        "repeat": "work",
+        "type": "group",
+        "gap": 26,
+        "width": "fill",
+        "elements": [
+         {
+          "type": "group",
+          "layout": "row",
+          "width": "fill",
+          "gap": 30,
+          "elements": [
+           {
+            "type": "text",
+            "size": 58,
+            "weight": 700,
+            "grow": 1,
+            "text": "{{1}}"
+           },
+           {
+            "type": "text",
+            "size": 46,
+            "color": "$accent",
+            "weight": 600,
+            "text": "{{2}}"
+           }
+          ]
+         },
+         {
+          "type": "text",
+          "style": "b",
+          "width": "fill",
+          "maxLines": 3,
+          "text": "{{3}}"
+         }
+        ]
+       }
+      ],
+      "if": "work"
+     },
+     {
+      "type": "group",
+      "gap": 50,
+      "width": "fill",
+      "name": "study",
+      "elements": [
+       {
+        "type": "text",
+        "style": "h",
+        "text": {
+         "en": "Education",
+         "ar": "التعليم"
+        }
+       },
+       {
+        "repeat": "study",
+        "type": "group",
+        "layout": "row",
+        "width": "fill",
+        "gap": 30,
+        "elements": [
+         {
+          "type": "text",
+          "size": 54,
+          "weight": 600,
+          "grow": 1,
+          "text": "{{1}}"
+         },
+         {
+          "type": "text",
+          "size": 46,
+          "color": "$accent",
+          "weight": 600,
+          "text": "{{2}}"
+         }
+        ]
+       }
+      ],
+      "if": "study"
+     }
+    ]
+   }
+  ]
+ }
+}

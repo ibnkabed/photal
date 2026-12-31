@@ -1,0 +1,89 @@
+[package]
+name = "photal-cli"
+description = "Headless Photal: convert, inspect, run commands, batch, MCP server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+build = "build.rs"
+
+[features]
+default = ["gpu"]
+# Open HEIC/HEIF photos (the optional photal-heif crate). Not default so distributors choose
+# it; official builds (CI, packaging/, release) build with `--features heif`.
+heif = ["photal-codecs/heif"]
+# Optional native GPU rendering backend, enabled by default in native CLI builds.
+gpu = ["photal-automation/gpu"]
+
+[lints]
+workspace = true
+
+[lib]
+name = "photal_cli"
+path = "src/lib.rs"
+
+[[bin]]
+name = "photal-cli"
+path = "src/main.rs"
+
+[[example]]
+name = "gpu_bench"
+required-features = ["gpu"]
+
+[dependencies]
+photal-automation = { path = "../../crates/automation" }
+photal-doc = { workspace = true }
+photal-geom = { workspace = true }
+# IbnKabed build: `design` and `montage` lay text out with the app's own text engine
+photal-text = { workspace = true }
+photal-color = { workspace = true }
+photal-engine = { workspace = true }
+photal-io = { workspace = true, features = ["pdf-editable"] }
+photal-raster = { workspace = true }
+photal-format = { path = "../../crates/format" }
+photal-codecs = { workspace = true }
+clap = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
+# IbnKabed build: `models get` downloads a model the user asked for, over HTTPS
+ureq = { version = "3", default-features = false, features = ["rustls"] }
+sha2 = "0.10"
+base64 = "0.22"
+# IbnKabed build: the AI tools, `design` and `montage` read and write pictures
+image = { workspace = true, features = ["png", "jpeg", "webp"] }
+# IbnKabed build : `design` reads a free shape's SVG path data (the version photal-io already links)
+kurbo = { version = "0.13" }
+# IbnKabed build : `move` and `montage` sample and paint frames on every core
+rayon = { workspace = true }
+
+# IbnKabed build: the AI tools' models (BiRefNet, LaMa, SAM 2.1, Real-ESRGAN) run on this machine through ONNX Runtime: on
+# the graphics card with DirectML on Windows, with Core ML's binaries on a Mac. The models are downloaded on demand.
+[target.'cfg(windows)'.dependencies]
+ort = { version = "=2.0.0-rc.15", features = ["directml"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+ort = { version = "=2.0.0-rc.15", features = ["coreml"] }
+
+[target.'cfg(not(any(windows, target_os = "macos")))'.dependencies]
+ort = "=2.0.0-rc.15"
+
+[dev-dependencies]
+serde = { workspace = true }
+tempfile = "3"
+# Reading back a saved PSD's merged-image flag (#8064).
+photal-psd = { workspace = true }
+# A real ICC profile for the --metadata test (#9466).
+photal-cms = { workspace = true }
+# Synthetic camera raws (#7789).
+photal-raw = { workspace = true, features = ["testgen"] }
+# Shell completions and man pages (examples/man-and-completions.rs, for the packages); not in
+# the binary.
+clap_complete = { workspace = true }
+clap_mangen = { workspace = true }
+# The PSD write recipe runner (tests/it/psd_write_oracle.rs).
+xtask = { path = "../../xtask" }
+
+[build-dependencies]
+# Icon + VERSIONINFO for photal-cli.exe; build.rs only uses it when targeting Windows.
+winresource = "0.1"
+

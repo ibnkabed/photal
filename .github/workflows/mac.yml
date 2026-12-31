@@ -1,0 +1,71 @@
+name: Mac
+
+# Job mac: builds Photal.app and its DMG on a Mac with Apple silicon, checks the signature and version, works in the real window
+# (tools/window_check.py), makes a film, and keeps the DMG and the pictures as artifacts. Job test: the unit tests of the app and the command tool on a Mac.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build the app and the DMG
+        env:
+          CARGO_TERM_COLOR: never
+          CARGO_INCREMENTAL: "0"
+        run: |
+          command -v cargo || { curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; }
+          export PATH="$HOME/.cargo/bin:$PATH"
+          bash packaging/macos/build.sh
+
+      - name: Install it and work in the window
+        run: |
+          hdiutil attach -quiet -mountpoint /tmp/photal-dmg dist/Photal-Mac.dmg
+          ditto /tmp/photal-dmg/Photal.app /Applications/Photal.app
+          hdiutil detach -quiet /tmp/photal-dmg
+          B=/Applications/Photal.app/Contents/MacOS
+          lipo -archs "$B/photal"
+          python3 tools/window_check.py "$B/photal" "$B/photal-cli" shots
+          "$B/photal-cli" move --in examples/pictures/vase.jpg --kind push --out shots/move.mp4 --seconds 3
+          open /Applications/Photal.app && sleep 15 && pgrep -x photal
+          screencapture -x shots/08-mac-desktop.png
+          pkill -x photal || true
+
+      - name: Keep the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Photal-Mac
+          path: |
+            dist/Photal-Mac.dmg
+            dist/Photal-Mac.dmg.sha256
+          if-no-files-found: error
+
+      - name: Keep the pictures
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-shots
+          path: shots/*.png
+
+  test:
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Test the app and the command tool
+        env:
+          CARGO_TERM_COLOR: never
+          CARGO_INCREMENTAL: "0"
+          CARGO_PROFILE_DEV_DEBUG: "0"
+        run: |
+          export PATH="$HOME/.cargo/bin:$PATH"
+          command -v ffmpeg || brew install ffmpeg > /dev/null
+          set -o pipefail
+          cargo test --locked -p photal -p photal-cli --lib --bins --no-fail-fast 2>&1 | grep -vE "^test .* ok$|Compiling" | tail -200

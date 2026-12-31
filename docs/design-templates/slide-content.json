@@ -1,0 +1,243 @@
+{
+ "about": {
+  "en": "A slide with a title and up to five points",
+  "ar": "شريحة بعنوان وحتى خمس نقاط"
+ },
+ "slots": {
+  "title": {
+   "en": "What we will do first",
+   "ar": "ما سنبدأ به"
+  },
+  "points": {
+   "rows": true,
+   "en": [
+    "Listen|Ten interviews with the people who use it",
+    "Fix|The three complaints that come back most",
+    "Measure|One number, looked at every week"
+   ],
+   "ar": [
+    "نستمع|عشر مقابلات مع من يستخدمونه",
+    "نصلح|الشكاوى الثلاث الأكثر تكرارًا",
+    "نقيس|رقم واحد ننظر إليه كل أسبوع"
+   ]
+  },
+  "photo": {
+   "file": true
+  }
+ },
+ "spec": {
+  "size": "slide",
+  "direction": "{{dir}}",
+  "margin": 110,
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#0f172a",
+    "muted": "#52607a",
+    "accent": "#4f46e5"
+   }
+  },
+  "background": "#f8fafc",
+  "elements": [
+   {
+    "type": "image",
+    "if": "photo",
+    "src": "{{photo}}",
+    "box": {
+     "en": [
+      1220,
+      0,
+      700,
+      1080
+     ],
+     "ar": [
+      0,
+      0,
+      700,
+      1080
+     ]
+    },
+    "name": "photo"
+   },
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      1220,
+      0,
+      700,
+      1080
+     ],
+     "ar": [
+      0,
+      0,
+      700,
+      1080
+     ]
+    },
+    "fill": {
+     "linear": [
+      "#6366f1",
+      "#3730a3"
+     ],
+     "angle": 160
+    },
+    "texture": {
+     "name": "pattern-hex",
+     "opacity": 10,
+     "tint": "#ffffff"
+    },
+    "name": "ground",
+    "unless": "photo"
+   },
+   {
+    "type": "icon",
+    "src": "phosphor:list-checks-duotone",
+    "size": 340,
+    "color": "#ffffff",
+    "box": {
+     "en": [
+      1400,
+      370,
+      340,
+      340
+     ],
+     "ar": [
+      180,
+      370,
+      340,
+      340
+     ]
+    },
+    "name": "drawing",
+    "unless": "photo"
+   },
+   {
+    "type": "group",
+    "box": {
+     "en": [
+      110,
+      110,
+      1000,
+      860
+     ],
+     "ar": [
+      810,
+      110,
+      1000,
+      860
+     ]
+    },
+    "gap": 96,
+    "name": "page",
+    "elements": [
+     {
+      "type": "group",
+      "gap": 30,
+      "width": "fill",
+      "name": "head",
+      "elements": [
+       {
+        "type": "text",
+        "fit": [
+         52,
+         84
+        ],
+        "maxLines": 2,
+        "width": "fill",
+        "weight": 800,
+        "name": "title",
+        "lineHeight": {
+         "en": 1.12,
+         "ar": 1.45
+        },
+        "text": "{{title}}"
+       },
+       {
+        "type": "shape",
+        "width": 120,
+        "height": 10,
+        "radius": "full",
+        "fill": "$accent",
+        "name": "mark"
+       }
+      ]
+     },
+     {
+      "type": "group",
+      "gap": 62,
+      "width": "fill",
+      "name": "points",
+      "elements": [
+       {
+        "repeat": "points",
+        "type": "group",
+        "layout": "row",
+        "gap": 40,
+        "align": "center",
+        "width": "fill",
+        "elements": [
+         {
+          "type": "group",
+          "width": 88,
+          "height": 88,
+          "radius": "full",
+          "fill": "$accent",
+          "align": "center",
+          "justify": "center",
+          "elements": [
+           {
+            "type": "text",
+            "size": 42,
+            "weight": 800,
+            "color": "#ffffff",
+            "text": "{{#}}"
+           }
+          ]
+         },
+         {
+          "type": "group",
+          "grow": 1,
+          "gap": 24,
+          "elements": [
+           {
+            "type": "text",
+            "fit": [
+             36,
+             50
+            ],
+            "weight": 800,
+            "width": "fill",
+            "maxLines": 1,
+            "text": "{{1}}"
+           },
+           {
+            "type": "text",
+            "size": 36,
+            "color": "$muted",
+            "width": "fill",
+            "maxLines": 2,
+            "lineHeight": 1.5,
+            "text": "{{2}}",
+            "if": "2"
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

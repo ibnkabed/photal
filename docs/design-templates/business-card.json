@@ -1,0 +1,232 @@
+{
+ "about": {
+  "en": "A business card, front and back",
+  "ar": "بطاقة عمل بوجهين"
+ },
+ "slots": {
+  "name": {
+   "en": "Sara Hamdan",
+   "ar": "سارة حمدان"
+  },
+  "role": {
+   "en": "Interior designer",
+   "ar": "مصممة داخلية"
+  },
+  "phone": {
+   "en": "+000 000 0000",
+   "ar": "٠٠٠٠ ٠٠٠ ٠٠٠"
+  },
+  "mail": {
+   "en": "hello@example.com",
+   "ar": "hello@example.com"
+  },
+  "site": {
+   "en": "example.com",
+   "ar": "example.com"
+  },
+  "brand": {
+   "en": "Hamdan Studio",
+   "ar": "استوديو حمدان"
+  }
+ },
+ "spec": {
+  "size": "card",
+  "direction": "{{dir}}",
+  "theme": {
+   "font": {
+    "en": [
+     "Inter",
+     "Cairo"
+    ],
+    "ar": [
+     "Cairo",
+     "Inter"
+    ]
+   },
+   "colors": {
+    "text": "#14213d",
+    "accent": "#96600f",
+    "muted": "#55607a"
+   },
+   "text": {
+    "line": {
+     "size": 31,
+     "color": "$muted"
+    }
+   }
+  },
+  "background": "#fbfaf7",
+  "elements": [
+   {
+    "type": "shape",
+    "box": {
+     "en": [
+      0,
+      0,
+      18,
+      "100%"
+     ],
+     "ar": [
+      "98.3%",
+      0,
+      18,
+      "100%"
+     ]
+    },
+    "fill": "$accent",
+    "name": "band"
+   },
+   {
+    "type": "group",
+    "at": {
+     "en": "top-left",
+     "ar": "top-right"
+    },
+    "width": "84%",
+    "gap": 22,
+    "name": "who",
+    "offset": {
+     "en": [
+      24,
+      10
+     ],
+     "ar": [
+      -24,
+      10
+     ]
+    },
+    "elements": [
+     {
+      "type": "text",
+      "fit": [
+       44,
+       78
+      ],
+      "maxLines": 1,
+      "width": "fill",
+      "weight": 800,
+      "name": "name",
+      "text": "{{name}}"
+     },
+     {
+      "type": "text",
+      "size": 34,
+      "color": "$accent",
+      "weight": 600,
+      "name": "role",
+      "text": "{{role}}"
+     }
+    ]
+   },
+   {
+    "type": "group",
+    "at": {
+     "en": "bottom-left",
+     "ar": "bottom-right"
+    },
+    "gap": 16,
+    "name": "lines",
+    "offset": {
+     "en": [
+      24,
+      -6
+     ],
+     "ar": [
+      -24,
+      -6
+     ]
+    },
+    "elements": [
+     {
+      "type": "group",
+      "layout": "row",
+      "gap": 18,
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:phone-fill",
+        "size": 34,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "style": "line",
+        "direction": "ltr",
+        "text": "{{phone}}"
+       }
+      ],
+      "if": "phone"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "gap": 18,
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:envelope-simple-fill",
+        "size": 34,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "style": "line",
+        "direction": "ltr",
+        "text": "{{mail}}"
+       }
+      ],
+      "if": "mail"
+     },
+     {
+      "type": "group",
+      "layout": "row",
+      "gap": 18,
+      "elements": [
+       {
+        "type": "icon",
+        "src": "phosphor:globe-simple",
+        "size": 34,
+        "color": "$accent"
+       },
+       {
+        "type": "text",
+        "style": "line",
+        "direction": "ltr",
+        "text": "{{site}}"
+       }
+      ],
+      "if": "site"
+     }
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "name": "back",
+    "background": "#14213d",
+    "elements": {
+     "band": null,
+     "lines": null,
+     "who": {
+      "at": "center",
+      "offset": [
+       0,
+       0
+      ],
+      "align": "center"
+     },
+     "name": {
+      "text": "{{brand}}",
+      "color": "#ffffff",
+      "align": "center"
+     },
+     "role": {
+      "text": "{{site}}",
+      "color": "#e6c384",
+      "align": "center"
+     }
+    }
+   }
+  ]
+ }
+}
