@@ -56,6 +56,18 @@ class Window:
     def do(self, command: str, **params):
         return self.ask("engine.execute", command=command, params=params)
 
+    def keep_cpu(self):
+        """A machine without a graphics card is told so once, over the window: its Keep Using CPU button is pressed."""
+        time.sleep(3)
+        state = self.ask("ui.inspect")
+        if not state.get("gpuFallbackNotice"):
+            return
+        x = 0 if sys.platform == "darwin" else -128
+        self.ask("ui.click", x=state["window"]["width"] / 2 + x, y=state["window"]["height"] / 2 + 84)
+        time.sleep(2)
+        if self.ask("ui.inspect").get("gpuFallbackNotice"):
+            raise SystemExit("the graphics notice did not close")
+
     def shot(self, file: Path) -> bytes:
         time.sleep(1.5)
         answer = self.ask("ui.screenshot")
@@ -93,12 +105,7 @@ def main(program: Path, command: Path, out: Path) -> None:
     try:
         w.ask("ui.resize", width=1600, height=1000)
         w.do("prefs.set", path="interface.language", value="en")
-        # A machine without a graphics card is told so once, over the window.
-        if w.ask("ui.inspect").get("gpuFallbackNotice"):
-            w.ask("ui.key", key="Enter")
-            time.sleep(1)
-            if w.ask("ui.inspect").get("gpuFallbackNotice"):
-                raise SystemExit("the graphics notice did not close with Enter")
+        w.keep_cpu()
         w.shot(out / "01-start.png")
         titles = json.dumps(w.ask("ui.menu.list"))
         order = [titles.find(f'"{i}"') for i in ("help.reportIssue", "help.checkForUpdates", "help.support", "help.about")]

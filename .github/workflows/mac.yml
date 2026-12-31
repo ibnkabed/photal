@@ -8,9 +8,13 @@ on:
       runner:
         description: The Mac to build on
         default: macos-15
+      built:
+        description: The id of a run whose DMG is checked again, without a new build
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   mac:
@@ -20,6 +24,7 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Build the app and the DMG
+        if: inputs.built == ''
         env:
           CARGO_TERM_COLOR: never
           CARGO_INCREMENTAL: "0"
@@ -27,6 +32,24 @@ jobs:
           command -v cargo || { curl -sSf https://sh.rustup.rs | sh -s -- -y --profile minimal; }
           export PATH="$HOME/.cargo/bin:$PATH"
           bash packaging/macos/build.sh
+
+      - name: Take the DMG of the earlier run
+        if: inputs.built != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: Photal-Mac
+          path: dist
+          run-id: ${{ inputs.built }}
+          github-token: ${{ github.token }}
+
+      - name: Keep the DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: Photal-Mac
+          path: |
+            dist/Photal-Mac.dmg
+            dist/Photal-Mac.dmg.sha256
+          if-no-files-found: error
 
       - name: Install it and work in the window
         run: |
@@ -40,15 +63,6 @@ jobs:
           open /Applications/Photal.app && sleep 15 && pgrep -x photal
           screencapture -x shots/08-mac-desktop.png
           pkill -x photal || true
-
-      - name: Keep the DMG
-        uses: actions/upload-artifact@v4
-        with:
-          name: Photal-Mac
-          path: |
-            dist/Photal-Mac.dmg
-            dist/Photal-Mac.dmg.sha256
-          if-no-files-found: error
 
       - name: Keep the pictures
         if: always()

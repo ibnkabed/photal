@@ -4,9 +4,14 @@ name: Windows
 # real window (tools/window_check.py), makes a film, uninstalls it, and keeps the installer and the pictures as artifacts.
 on:
   workflow_dispatch:
+    inputs:
+      built:
+        description: The id of a run whose installer is checked again, without a new build
+        default: ''
 
 permissions:
   contents: read
+  actions: read
 
 env:
   CARGO_TERM_COLOR: never
@@ -22,8 +27,17 @@ jobs:
         shell: pwsh
         run: choco install innosetup ffmpeg --no-progress -y | Select-Object -Last 3
       - name: Build
+        if: inputs.built == ''
         shell: pwsh
         run: packaging\windows\build.ps1
+      - name: Take the installer of the earlier run
+        if: inputs.built != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: Photal-Windows
+          path: dist
+          run-id: ${{ inputs.built }}
+          github-token: ${{ github.token }}
       - name: Keep the installer
         uses: actions/upload-artifact@v4
         with:
