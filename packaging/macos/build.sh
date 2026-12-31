@@ -35,6 +35,8 @@ python3 ci/version_guard.py number "$app/Contents/Info.plist"
 APP_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$app/Contents/Info.plist")
 export APP_BUILD
 cp -R free-fonts library "$app/Contents/Resources/"
+mkdir -p "$app/Contents/Resources/assets"
+cp -R assets/templates assets/textures "$app/Contents/Resources/assets/"
 cp LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md assets/fonts/OFL-*.txt assets/icons/LICENSE-*.txt assets/dict/LICENSE-*.txt \
   crates/algo/data/LICENSE-*.txt crates/ui-egui/src/i18n/LICENSE-translations.txt "$app/Contents/Resources/licenses/"
 for f in "$fonts"/fonts/*/OFL.txt; do cp "$f" "$app/Contents/Resources/licenses/OFL-$(basename "$(dirname "$f")").txt"; done

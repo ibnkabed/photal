@@ -15,6 +15,7 @@ import socket
 import subprocess
 import sys
 import time
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 PORT = 7878
@@ -100,6 +101,11 @@ def main(program: Path, command: Path, out: Path) -> None:
     poster, poster_ar = home / "poster.psd", home / "poster-ar.psd"
     cli(command, "design", "--template", "event-poster", "--lang", "en", "--out", home / "poster.png", "--save", poster)
     cli(command, "design", "--template", "event-poster", "--lang", "ar", "--out", home / "poster-ar.png", "--save", poster_ar)
+    # Every ready design in both languages: one asks for a texture or an icon that only the installed folder can bring.
+    ready = [t["name"] for t in cli(command, "design", "--list", "templates")["templates"]]
+    with ThreadPoolExecutor(4) as pool:
+        list(pool.map(lambda t: cli(command, "design", "--template", t[0], "--lang", t[1], "--out", home / f"{t[0]}-{t[1]}.png"), [(n, lang) for n in ready for lang in ("en", "ar")]))
+    print(f"{len(ready)} ready designs", flush=True)
 
     w = Window(program, home, models)
     try:

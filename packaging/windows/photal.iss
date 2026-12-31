@@ -52,6 +52,7 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; Flags: unchecked
 Name: "path"; Description: "{cm:AddToPath}"; Flags: unchecked
 
 [InstallDelete]
+Type: filesandordirs; Name: "{app}\assets"
 Type: filesandordirs; Name: "{app}\free-fonts"
 Type: filesandordirs; Name: "{app}\library"
 Type: filesandordirs; Name: "{app}\licenses"

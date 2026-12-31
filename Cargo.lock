@@ -5454,7 +5454,7 @@ dependencies = [
 
 [[package]]
 name = "photal"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "arboard",
  "async-io",
@@ -5509,7 +5509,7 @@ dependencies = [
 
 [[package]]
 name = "photal-affinity"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -5519,7 +5519,7 @@ dependencies = [
 
 [[package]]
 name = "photal-algo"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "criterion",
  "photal-color",
@@ -5534,7 +5534,7 @@ dependencies = [
 
 [[package]]
 name = "photal-automation"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.23.1",
  "cap-std",
@@ -5565,7 +5565,7 @@ dependencies = [
 
 [[package]]
 name = "photal-cli"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "clap",
@@ -5601,7 +5601,7 @@ dependencies = [
 
 [[package]]
 name = "photal-cms"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "moxcms",
  "rayon",
@@ -5609,7 +5609,7 @@ dependencies = [
 
 [[package]]
 name = "photal-codecs"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "craft-jpeg",
  "exr",
@@ -5634,7 +5634,7 @@ dependencies = [
 
 [[package]]
 name = "photal-color"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-cms",
  "serde",
@@ -5642,7 +5642,7 @@ dependencies = [
 
 [[package]]
 name = "photal-compose"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "criterion",
  "photal-cms",
@@ -5658,7 +5658,7 @@ dependencies = [
 
 [[package]]
 name = "photal-doc"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-color",
  "photal-geom",
@@ -5669,7 +5669,7 @@ dependencies = [
 
 [[package]]
 name = "photal-engine"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -5712,7 +5712,7 @@ dependencies = [
 
 [[package]]
 name = "photal-format"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "blake3",
  "craft-pcraft-format",
@@ -5736,14 +5736,14 @@ dependencies = [
 
 [[package]]
 name = "photal-geom"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "serde",
 ]
 
 [[package]]
 name = "photal-gpu"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "bytemuck",
  "half",
@@ -5764,14 +5764,14 @@ dependencies = [
 
 [[package]]
 name = "photal-heif"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "heic-rs",
 ]
 
 [[package]]
 name = "photal-io"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.22.1",
  "blake3",
@@ -5813,18 +5813,18 @@ dependencies = [
 
 [[package]]
 name = "photal-ipp"
-version = "1.0.0"
+version = "1.0.1"
 
 [[package]]
 name = "photal-ops"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-doc",
 ]
 
 [[package]]
 name = "photal-paint"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-cms",
  "photal-color",
@@ -5838,7 +5838,7 @@ dependencies = [
 
 [[package]]
 name = "photal-plugins"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-color",
  "photal-geom",
@@ -5854,7 +5854,7 @@ dependencies = [
 
 [[package]]
 name = "photal-psd"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "encoding_rs",
  "flate2",
@@ -5866,7 +5866,7 @@ dependencies = [
 
 [[package]]
 name = "photal-raster"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "crc32fast",
  "lz4_flex",
@@ -5882,7 +5882,7 @@ dependencies = [
 
 [[package]]
 name = "photal-raw"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "flate2",
  "image",
@@ -5897,7 +5897,7 @@ dependencies = [
 
 [[package]]
 name = "photal-tablet"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "block2 0.6.2",
  "log",
@@ -5912,7 +5912,7 @@ dependencies = [
 
 [[package]]
 name = "photal-testkit"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "memory-stats",
  "serde_json",
@@ -5920,7 +5920,7 @@ dependencies = [
 
 [[package]]
 name = "photal-text"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "flate2",
  "parley",
@@ -5935,7 +5935,7 @@ dependencies = [
 
 [[package]]
 name = "photal-ui-egui"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "base64 0.23.1",
  "chrono",
@@ -5982,7 +5982,7 @@ dependencies = [
 
 [[package]]
 name = "photal-vector"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "photal-color",
  "photal-doc",
@@ -9892,7 +9892,7 @@ checksum = "ec7a2a501ed189703dba8b08142f057e887dfc4b2cc4db2d343ac6376ba3e0b9"
 
 [[package]]
 name = "xtask"
-version = "1.0.0"
+version = "1.0.1"
 dependencies = [
  "chrono",
  "serde",

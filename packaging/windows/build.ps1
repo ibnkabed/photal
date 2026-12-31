@@ -29,11 +29,12 @@ if ($LASTEXITCODE) { throw 'the build failed' }
 $target = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { "$root\target" }
 $stage = "$root\dist\stage"
 Remove-Item $stage -Recurse -Force -ErrorAction Ignore
-New-Item -ItemType Directory -Force $stage, "$stage\licenses" | Out-Null
+New-Item -ItemType Directory -Force $stage, "$stage\licenses", "$stage\assets" | Out-Null
 Copy-Item "$target\release\photal.exe", "$target\release\photal-cli.exe" $stage
 # The AI runtime's own library, when the build brings one.
 Get-ChildItem "$target\release" -Filter DirectML.dll | Copy-Item -Destination $stage
 Copy-Item free-fonts, library -Destination $stage -Recurse
+Copy-Item assets\templates, assets\textures -Destination "$stage\assets" -Recurse
 Copy-Item LICENSE-MIT, LICENSE-APACHE, NOTICE, ATTRIBUTION.md -Destination "$stage\licenses"
 Copy-Item assets\fonts\OFL-*.txt, assets\icons\LICENSE-*.txt, assets\dict\LICENSE-*.txt, crates\algo\data\LICENSE-*.txt, crates\ui-egui\src\i18n\LICENSE-translations.txt "$stage\licenses"
 
