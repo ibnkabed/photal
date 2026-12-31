@@ -1388,7 +1388,8 @@ mod native {
             assert!(owned.read(&stamp).is_err());
             assert!(owned.overwrite(b"<svg/>").is_err());
             std::fs::remove_file(&owned.file).unwrap();
-            rustix::fs::mkfifoat(rustix::fs::CWD, &owned.file, rustix::fs::Mode::RUSR | rustix::fs::Mode::WUSR).unwrap();
+            // `rustix::fs::mkfifoat` is unavailable on Apple targets.
+            assert!(std::process::Command::new("mkfifo").arg(&owned.file).status().unwrap().success(), "mkfifo failed");
             assert!(owned.stamp().is_err());
             let began = Instant::now();
             assert!(owned.read(&stamp).is_err());
