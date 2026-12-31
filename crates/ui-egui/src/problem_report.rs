@@ -1,6 +1,6 @@
 //! Help › Report an Issue… (IbnKabed build): what a report of a problem needs, gathered on this
-//! machine and shown before anything is done with it. This build is changed only here, so nothing
-//! is sent anywhere and no web page opens: the text is copied, or saved to a file.
+//! machine and shown before anything is done with it. Nothing is sent and no web page
+//! opens: the text is copied, or saved to a file, for the user to send through Help › Support.
 
 use serde_json::{Value, json};
 

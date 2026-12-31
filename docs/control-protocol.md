@@ -293,12 +293,11 @@ The desktop app stores them in `preferences.json` in the platform config directo
 `$XDG_CONFIG_HOME/ibnkabed-photal`; override with `PHOTAL_CONFIG_DIR`); autosaves go to its
 `Recovery` folder (on Windows to `%LOCALAPPDATA%\IbnKabed\Photal\Recovery`, out of the roaming
 profile, and on Linux to `$XDG_STATE_HOME/ibnkabed-photal/Recovery`, by default
-`~/.local/state/ibnkabed-photal/Recovery`, out of the config folder; autosaves left by earlier
-versions move there at startup), and the window size and
+`~/.local/state/ibnkabed-photal/Recovery`, out of the config folder), and the window size and
 position, the dock width and floating-panel geometry
 to `ui.ron` beside it (a file holding values that would crash startup is discarded). In portable mode (a `portable.txt` or `Photal.portable` file beside the
 executable) that directory is `PhotalData` next to the
-executable instead. The web build keeps them in `localStorage`. A save writes only the values
+executable instead.  A save writes only the values
 this instance changed since it last loaded or saved them over what storage holds now, so a second
 browser tab (or app window) never reverts the other's changes; for a value changed in both, the
 latest save wins. A failed write stays pending and is retried (after 2 s, doubling up to 30 s, and
