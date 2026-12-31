@@ -326,6 +326,54 @@ fn share(at: f32, from: u32, len: u32) -> f32 {
 
 /// The picture enlarged `scale` times by Real-ESRGAN, tile by tile, each passing gradually into the next.
 pub(crate) fn upscale_image(img: &RgbaImage, scale: u32) -> Result<RgbaImage> {
+    if img.pixels().all(|p| p.0[3] == 255) {
+        return upscale_colours(img, scale);
+    }
+    // The model knows no transparency: it gets the colours alone, and the transparency is enlarged beside them.
+    let big = upscale_colours(&spread_colours(img), scale)?;
+    let alpha = GrayImage::from_fn(img.width(), img.height(), |x, y| Luma([img.get_pixel(x, y).0[3]]));
+    Ok(with_alpha(&big, imageops::resize(&alpha, big.width(), big.height(), FilterType::CatmullRom).as_raw()))
+}
+
+/// How far the colours of what shows are carried into the empty part: past what the model mixes into an edge.
+const SPREAD: u32 = 12;
+
+/// `img` opaque, with the colours beside its empty part carried into it, so no dark line is drawn along the edge.
+fn spread_colours(img: &RgbaImage) -> RgbaImage {
+    let (w, h) = img.dimensions();
+    let mut out = img.clone();
+    let mut known: Vec<bool> = img.pixels().map(|p| p.0[3] > 0).collect();
+    for _ in 0..SPREAD {
+        let (from, was) = (out.clone(), known.clone());
+        for y in 0..h {
+            for x in 0..w {
+                let i = (y * w + x) as usize;
+                if was[i] {
+                    continue;
+                }
+                let (mut sum, mut count) = ([0u32; 3], 0);
+                for ny in y.saturating_sub(1)..(y + 2).min(h) {
+                    for nx in x.saturating_sub(1)..(x + 2).min(w) {
+                        if was[(ny * w + nx) as usize] {
+                            let p = from.get_pixel(nx, ny).0;
+                            (0..3).for_each(|k| sum[k] += u32::from(p[k]));
+                            count += 1;
+                        }
+                    }
+                }
+                if count > 0 {
+                    let c = sum.map(|v| (v / count) as u8);
+                    out.put_pixel(x, y, Rgba([c[0], c[1], c[2], 255]));
+                    known[i] = true;
+                }
+            }
+        }
+    }
+    out.pixels_mut().for_each(|p| p.0[3] = 255);
+    out
+}
+
+fn upscale_colours(img: &RgbaImage, scale: u32) -> Result<RgbaImage> {
     let path = model(if scale == 4 { UPSCALE_X4 } else { UPSCALE_X2 })?;
     // The card is many times faster here. A driver that answers wrongly is caught on one small piece first.
     if let Some(mut card) = on_card(&path)
@@ -487,6 +535,16 @@ mod tests {
         assert_eq!(starts(300), [0]);
         assert_eq!(starts(512), [0]);
         assert_eq!(starts(1000), [0, 384, 488]);
+    }
+
+    #[test]
+    fn colours_are_carried_past_the_edge_of_what_shows() {
+        let img = RgbaImage::from_fn(40, 4, |x, _| if x < 10 { Rgba([200, 100, 50, 255]) } else { Rgba([0, 0, 0, 0]) });
+        let out = super::spread_colours(&img);
+        assert!(out.pixels().all(|p| p.0[3] == 255));
+        assert_eq!(out.get_pixel(10 + super::SPREAD - 1, 2).0, [200, 100, 50, 255]);
+        assert_eq!(out.get_pixel(9, 2).0, [200, 100, 50, 255], "what shows is left alone");
+        assert_eq!(out.get_pixel(39, 2).0, [0, 0, 0, 255], "far from it nothing changes");
     }
 
     #[test]
