@@ -309,12 +309,22 @@ fn corners(v: &Value) -> Result<(f32, f32, f32, f32)> {
     }
 }
 
-
-/// The input tile side and its overlap for Real-ESRGAN.
+/// The input tile side for Real-ESRGAN, how far a tile sees into its neighbours, and how far to each side of the line
+/// between two tiles one passes into the other.
 const TILE: u32 = 192;
-const OVERLAP: u32 = 16;
+const OVERLAP: u32 = 32;
+const BLEND: f32 = 24.0;
 
-/// The picture enlarged `scale` times by Real-ESRGAN, tile by tile, each tile's overlap thrown away.
+/// What a tile that starts at `from` counts for at `at` (in the picture's pixels, along one side `len` long): neighbours
+/// always add up to one, so no line shows where the model drew them differently.
+fn share(at: f32, from: u32, len: u32) -> f32 {
+    let end = from + TILE;
+    let near = if from == 0 { 1.0 } else { ((at - from as f32 + BLEND) / (2.0 * BLEND)).clamp(0.0, 1.0) };
+    let far = if end >= len { 1.0 } else { ((end as f32 + BLEND - at) / (2.0 * BLEND)).clamp(0.0, 1.0) };
+    near * far
+}
+
+/// The picture enlarged `scale` times by Real-ESRGAN, tile by tile, each passing gradually into the next.
 pub(crate) fn upscale_image(img: &RgbaImage, scale: u32) -> Result<RgbaImage> {
     let path = model(if scale == 4 { UPSCALE_X4 } else { UPSCALE_X2 })?;
     // The card is many times faster here. A driver that answers wrongly is caught on one small piece first.
@@ -338,6 +348,10 @@ fn looks_like(piece: &RgbaImage, img: &RgbaImage, scale: u32) -> bool {
 fn enlarge(s: &mut Session, img: &RgbaImage, scale: u32) -> Result<RgbaImage> {
     let (w, h) = img.dimensions();
     let mut out = RgbaImage::from_pixel(w * scale, h * scale, Rgba([0, 0, 0, 255]));
+    // The rows still being drawn, from row `top` of the result: a tile's height is enough.
+    let wide = (w * scale * 3) as usize;
+    let mut rows = vec![0f32; wide * ((TILE + 2 * OVERLAP) * scale) as usize];
+    let mut top = 0;
     let mut ty = 0;
     while ty < h {
         let mut tx = 0;
@@ -360,19 +374,32 @@ fn enlarge(s: &mut Session, img: &RgbaImage, scale: u32) -> Result<RgbaImage> {
             let (shape, v) = res[0].try_extract_tensor::<f32>().map_err(err)?;
             let (ow, oh) = (shape[3] as u32, shape[2] as u32);
             let on = (ow * oh) as usize;
-            // Keep only this tile's own part (its overlap belongs to the neighbours).
-            let (kx0, ky0) = ((tx - x0) * scale, (ty - y0) * scale);
-            let (kx1, ky1) = (((tx + TILE).min(w) - x0) * scale, ((ty + TILE).min(h) - y0) * scale);
-            for y in ky0..ky1.min(oh) {
-                for x in kx0..kx1.min(ow) {
-                    let i = (y * ow + x) as usize;
-                    let c = |k: usize| (v[k * on + i].clamp(0.0, 1.0) * 255.0).round() as u8;
-                    out.put_pixel(x0 * scale + x, y0 * scale + y, Rgba([c(0), c(1), c(2), 255]));
+            let across: Vec<f32> = (0..ow).map(|x| share(x0 as f32 + (x as f32 + 0.5) / scale as f32, tx, w)).collect();
+            for y in 0..oh.min((h - y0) * scale) {
+                let down = share(y0 as f32 + (y as f32 + 0.5) / scale as f32, ty, h);
+                let row = (y0 * scale + y - top) as usize * wide;
+                for x in 0..ow.min((w - x0) * scale) {
+                    let (i, part) = ((y * ow + x) as usize, down * across[x as usize]);
+                    let to = row + ((x0 * scale + x) * 3) as usize;
+                    for k in 0..3 {
+                        rows[to + k] += v[k * on + i].clamp(0.0, 1.0) * part;
+                    }
                 }
             }
             tx += TILE;
         }
         ty += TILE;
+        // What the next row of tiles does not reach is finished.
+        let next = if ty < h { (ty - OVERLAP) * scale } else { h * scale };
+        let done = (next - top) as usize * wide;
+        for (i, p) in rows[..done].chunks_exact(3).enumerate() {
+            let c = |k: usize| (p[k] * 255.0).round().min(255.0) as u8;
+            out.put_pixel(i as u32 % (w * scale), top + i as u32 / (w * scale), Rgba([c(0), c(1), c(2), 255]));
+        }
+        rows.copy_within(done.., 0);
+        let kept = rows.len() - done;
+        rows[kept..].fill(0.0);
+        top = next;
     }
     Ok(out)
 }
@@ -460,6 +487,24 @@ mod tests {
         assert_eq!(starts(300), [0]);
         assert_eq!(starts(512), [0]);
         assert_eq!(starts(1000), [0, 384, 488]);
+    }
+
+    #[test]
+    fn neighbouring_tiles_add_up_to_one() {
+        for len in [100u32, 192, 193, 215, 384, 400, 1000] {
+            for x in 0..len * 2 {
+                let at = (x as f32 + 0.5) / 2.0;
+                let (mut sum, mut from) = (0.0, 0);
+                while from < len {
+                    let part = super::share(at, from, len);
+                    let seen = at > from as f32 - super::OVERLAP as f32 && at < (from + super::TILE + super::OVERLAP) as f32;
+                    assert!(part == 0.0 || seen, "{len} {at}: a tile counts only where it was drawn");
+                    sum += part;
+                    from += super::TILE;
+                }
+                assert!((sum - 1.0).abs() < 1e-4, "{len} {at}: {sum}");
+            }
+        }
     }
 
     #[test]
