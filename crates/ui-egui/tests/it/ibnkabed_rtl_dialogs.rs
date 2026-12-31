@@ -10,7 +10,7 @@ use serde_json::json;
 #[test]
 fn every_dialog_with_a_grid_is_drawn_inside_the_arabic_window() {
     for id in [
-        "ai.fill",
+        "ai.expand",
         "ai.upscale",
         "layer.duplicate",
         "view.newGuide",

@@ -93,21 +93,27 @@ def main(program: Path, command: Path, out: Path) -> None:
     try:
         w.ask("ui.resize", width=1600, height=1000)
         w.do("prefs.set", path="interface.language", value="en")
+        # A machine without a graphics card is told so once, over the window.
+        if w.ask("ui.inspect").get("gpuFallbackNotice"):
+            w.ask("ui.key", key="Enter")
+            time.sleep(1)
+            if w.ask("ui.inspect").get("gpuFallbackNotice"):
+                raise SystemExit("the graphics notice did not close with Enter")
         w.shot(out / "01-start.png")
         titles = json.dumps(w.ask("ui.menu.list"))
         order = [titles.find(f'"{i}"') for i in ("help.reportIssue", "help.checkForUpdates", "help.support", "help.about")]
         if -1 in order or order != sorted(order):
             raise SystemExit(f"the Help menu is not in order: {order}")
-        w.do("file.open", path=str(poster))
+        w.ask("app.open", path=str(poster))
         w.shot(out / "02-poster.png")
         about = w.menu("help.about")
         w.shot(out / "03-about.png")
         w.ask("ui.dialog.cancel", dialog=about["dialog"])
         w.do("prefs.set", path="interface.language", value="ar")
-        w.do("file.open", path=str(poster_ar))
+        w.ask("app.open", path=str(poster_ar))
         w.shot(out / "04-arabic.png")
         w.do("prefs.set", path="interface.language", value="en")
-        w.do("file.open", path=str(PHOTO))
+        w.ask("app.open", path=str(PHOTO))
         w.shot(out / "05-photo.png")
 
         w.menu("ai.removeBackground")

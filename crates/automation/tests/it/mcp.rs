@@ -505,7 +505,7 @@ async fn headless_doc_save_writes_tiff_options() {
         assert_eq!(info.pages.len(), dirs, "{params}");
         assert_eq!(photal_codecs::decode(&bytes).unwrap().layout().has_alpha(), alpha, "{params}");
     }
-    for bad in [json!({"path": "bad.tif", "tiffCompression": "jpeg"}), json!({"path": "bad.tif", "tiffTransparency": "off"})] {
+    for bad in [json!({"path": "bad.tif", "tiffCompression": "jpg"}), json!({"path": "bad.tif", "tiffTransparency": "off"})] {
         let r = call(&client, "doc_export", bad.clone()).await;
         assert_eq!(r.is_error, Some(true), "{bad}: {}", text(&r));
     }
