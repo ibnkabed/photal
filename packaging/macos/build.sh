@@ -31,6 +31,9 @@ out=${CARGO_TARGET_DIR:-target}/$triple/release
 cp "$out/photal" "$out/photal-cli" "$app/Contents/MacOS/"
 sed -e "s/@VERSION@/$version/" -e "s/@MINIMUM@/$MACOSX_DEPLOYMENT_TARGET/" packaging/macos/Info.plist.in > "$app/Contents/Info.plist"
 python3 ci/version_guard.py number "$app/Contents/Info.plist"
+# `number` hands APP_BUILD to the next workflow steps only; the check below runs in this one.
+APP_BUILD=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$app/Contents/Info.plist")
+export APP_BUILD
 cp -R free-fonts library "$app/Contents/Resources/"
 cp LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md assets/fonts/OFL-*.txt assets/icons/LICENSE-*.txt assets/dict/LICENSE-*.txt \
   crates/algo/data/LICENSE-*.txt crates/ui-egui/src/i18n/LICENSE-translations.txt "$app/Contents/Resources/licenses/"
