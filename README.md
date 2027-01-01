@@ -4,9 +4,9 @@
 
 <p align="center"><b>A free photo editor and design studio for Windows and Mac, in English and Arabic. It opens PSD files, and everything stays on your computer.</b></p>
 
-<p align="center"><img src=".github/readme/demo.gif" width="760" alt="Photal: a photo, its background removed, a poster, and the same work in Arabic"></p>
+<p align="center"><a href="https://youtu.be/J-0x8YQ-CFA"><img src=".github/readme/demo.gif" width="760" alt="Photal in one minute (watch on YouTube)"></a></p>
 
-<p align="center"><a href="https://photal-app.pages.dev">Website</a></p>
+<p align="center"><a href="https://photal-app.pages.dev">Website</a> · <a href="https://youtu.be/J-0x8YQ-CFA">Watch the video on YouTube</a></p>
 
 <p align="center">
   <a href="https://github.com/ibnkabed/photal/releases/latest/download/Photal-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows-7A1257?style=for-the-badge" alt="Download Photal for Windows"></a>
