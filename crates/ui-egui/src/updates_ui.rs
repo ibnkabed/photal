@@ -320,7 +320,7 @@ mod tests {
         assert!(opened.lock().unwrap().is_empty(), "nothing is asked by itself");
         assert!(menus::is_enabled(&app, "help.checkForUpdates"));
         menus::invoke(&mut app, &ctx, "help.checkForUpdates", serde_json::json!({})).unwrap();
-        assert_eq!(opened.lock().unwrap().as_slice(), ["https://github.com/ibnkabed/photal/releases"]);
+        assert_eq!(opened.lock().unwrap().as_slice(), ["https://github.com/ibnkabed/photal-desktop/releases"]);
         assert!(!app.ui.updates_open);
     }
 
@@ -334,7 +334,7 @@ mod tests {
             .unwrap()
             .as_ref()
             .unwrap()
-            .send(Ok(Some(Release { version: "99.0.0".into(), url: "https://github.com/ibnkabed/photal/releases/tag/v99.0.0".into() })))
+            .send(Ok(Some(Release { version: "99.0.0".into(), url: "https://github.com/ibnkabed/photal-desktop/releases/tag/v99.0.0".into() })))
             .unwrap();
         app.run("updates.status", serde_json::json!({})).unwrap();
         at(&mut app, &ctx, 1.0);
@@ -355,7 +355,7 @@ mod tests {
             .unwrap()
             .as_ref()
             .unwrap()
-            .send(Ok(Some(Release { version: "99.0.0".into(), url: "https://github.com/ibnkabed/photal/releases/tag/v99.0.0".into() })))
+            .send(Ok(Some(Release { version: "99.0.0".into(), url: "https://github.com/ibnkabed/photal-desktop/releases/tag/v99.0.0".into() })))
             .unwrap();
         at(&mut app, &ctx, 1.0);
         assert!(app.updates_rt.updater.prompt_open(), "startup prompt initialized on available release");

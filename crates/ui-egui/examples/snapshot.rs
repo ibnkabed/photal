@@ -91,7 +91,7 @@ fn main() {
                 app.session.updates.status = photal_engine::updates_cmds::Status::Available {
                     release: photal_engine::updates_cmds::Release {
                         version: "99.0.0".into(),
-                        url: "https://github.com/ibnkabed/photal/releases/tag/v99.0.0".into(),
+                        url: "https://github.com/ibnkabed/photal-desktop/releases/tag/v99.0.0".into(),
                     },
                 };
             }

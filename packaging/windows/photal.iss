@@ -11,9 +11,9 @@ AppName=Photal
 AppVersion={#AppVersion}
 AppVerName=Photal {#AppVersion}
 AppPublisher=IbnKabed
-AppPublisherURL=https://github.com/ibnkabed/photal
+AppPublisherURL=https://github.com/ibnkabed/photal-desktop
 AppSupportURL=https://ibnkabed-support.pages.dev/?app=photal
-AppUpdatesURL=https://github.com/ibnkabed/photal/releases
+AppUpdatesURL=https://github.com/ibnkabed/photal-desktop/releases
 AppCopyright=Copyright (c) 2026 IbnKabed
 VersionInfoVersion={#AppVersion}.0
 VersionInfoCompany=IbnKabed

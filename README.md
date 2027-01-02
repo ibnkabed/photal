@@ -9,8 +9,8 @@
 <p align="center"><a href="https://photal-app.pages.dev">Website</a> · <a href="https://youtu.be/J-0x8YQ-CFA">Watch the video on YouTube</a></p>
 
 <p align="center">
-  <a href="https://github.com/ibnkabed/photal/releases/latest/download/Photal-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows-7A1257?style=for-the-badge" alt="Download Photal for Windows"></a>
-  <a href="https://github.com/ibnkabed/photal/releases/latest/download/Photal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download Photal for Mac"></a>
+  <a href="https://github.com/ibnkabed/photal-desktop/releases/latest/download/Photal-Setup.exe"><img src="https://img.shields.io/badge/Download-Windows-7A1257?style=for-the-badge" alt="Download Photal for Windows"></a>
+  <a href="https://github.com/ibnkabed/photal-desktop/releases/latest/download/Photal-Mac.dmg"><img src="https://img.shields.io/badge/Download-Mac-111111?style=for-the-badge&logo=apple&logoColor=white" alt="Download Photal for Mac"></a>
 </p>
 
 No account, no ads, no tracking, and nothing is uploaded.
@@ -28,9 +28,9 @@ No account, no ads, no tracking, and nothing is uploaded.
 
 ## Install
 
-**Windows 10 and 11 (64-bit):** [download Photal-Setup.exe](https://github.com/ibnkabed/photal/releases/latest/download/Photal-Setup.exe) and open it. It installs for your user alone and asks for no administrator rights. Photal is not signed with a paid certificate, so Windows may say it protected your PC: press **More info**, then **Run anyway**.
+**Windows 10 and 11 (64-bit):** [download Photal-Setup.exe](https://github.com/ibnkabed/photal-desktop/releases/latest/download/Photal-Setup.exe) and open it. It installs for your user alone and asks for no administrator rights. Photal is not signed with a paid certificate, so Windows may say it protected your PC: press **More info**, then **Run anyway**.
 
-**Mac with Apple silicon (macOS 14 or later):** [download Photal-Mac.dmg](https://github.com/ibnkabed/photal/releases/latest/download/Photal-Mac.dmg), open it and drag **Photal** to **Applications**. The first time, macOS says it can't check the app: open **System Settings › Privacy & Security**, scroll down and press **Open Anyway** beside Photal. You do this once.
+**Mac with Apple silicon (macOS 14 or later):** [download Photal-Mac.dmg](https://github.com/ibnkabed/photal-desktop/releases/latest/download/Photal-Mac.dmg), open it and drag **Photal** to **Applications**. The first time, macOS says it can't check the app: open **System Settings › Privacy & Security**, scroll down and press **Open Anyway** beside Photal. You do this once.
 
 **Arabic:** Photal follows your system's language. To change it: **Edit › Preferences › Interface**, or the Photal menu on a Mac.
 
